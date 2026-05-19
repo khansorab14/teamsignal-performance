@@ -1,0 +1,76 @@
+.modNotificationCard {
+  background-color: $clr-white;
+  padding: rem(16px) rem(20px);
+  border-radius: rem(12px);
+  box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: rem(16px);
+  max-width: rem(540px);
+  position: fixed;
+  margin: 0 auto;
+  bottom: rem(40px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  transition: all 0.3s ease;
+  transform: translateY(150%);
+
+  @include mq-below($sm) {
+    width: 95%;
+  }
+
+  &.show {
+    transform: translateY(0);
+  }
+
+  .iconWrap {
+    width: rem(54px);
+    height: rem(54px);
+
+    img {
+      object-fit: contain;
+    }
+  }
+
+  .textWrap {
+    flex-grow: 1;
+    width: calc(100% - rem(70px));
+    padding-inline-end: rem(30px);
+  }
+
+  .title {
+    @include font-style(
+      $fs-16,
+      $font-bold,
+      $clr-black,
+      capitalize,
+      var(--font-montserrat),
+      $lh-24
+    );
+    margin-block-end: rem(4px);
+  }
+
+  .desc {
+    @include font-style(
+      $fs-14,
+      $font-normal,
+      $clr-black,
+      initial,
+      var(--font-montserrat),
+      $lh-20
+    );
+    opacity: 0.8;
+  }
+
+  .modNotificationCardClsoeButton {
+    position: absolute;
+    right: rem(10px);
+    top: rem(10px);
+    z-index: 2;
+
+    :global(.icon.icon-close) {
+      background-color: $clr-primary;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+ 
+
+:global(.flatpickr-calendar) {
+        background: #F4F9FF !important;
+        border-radius: rem(4px) rem(4px) rem(16px) rem(16px) !important;
+        max-width: rem(350px);
+        width: 100% !important;
+        box-shadow: 0px 4px 16.8px 0px #0000004D;
+        padding: rem(12px) rem(20.5px) !important;
+    }
+    :global(.dayContainer){
+        width: 100% !important;
+        max-width: initial !important;
+        min-width: initial !important;
+        gap: rem(12px);
+    }
+    :global(.flatpickr-innerContainer) {
+        width: 100% !important;    
+    }
+    :global(.flatpickr-rContainer) {
+        width: 100% !important;    
+    }
+    :global(.cur-year) {
+        @include font-style($fs-16 !important, $font-bold !important, #0B42BA !important, initial , var(--font-montserrat));
+    }
+
+    :global(.flatpickr-current-month) {
+        @include font-style($fs-16 !important, $font-semi-bold !important, #0B42BA !important, initial , var(--font-montserrat));
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 0 !important;
+        width: 100% !important;
+        left: inherit !important;
+        position: relative !important;
+        
+    }
+
+
+    :global(.flatpickr-days) {
+        width: 100% !important;
+    }
+    :global(.flatpickr-day) {
+        @include font-style($fs-14 !important, $font-semi-bold !important, $clr-text-quad !important, initial , var(--font-montserrat));
+        width: rem(29.5px) !important;
+        max-width: rem(29.5px) !important;
+        height: rem(33.14px) !important;
+        line-height: 100% !important;
+        display: flex !important;
+        align-items: center ;
+    }
+    :global(.flatpickr-day.today) {
+        width: rem(40px) !important;
+        max-width: rem(40px) !important;
+    }
+    :global(.flatpickr-day.selected) {
+        background: #0B42BA;
+
+        color: $clr-text-white; 
+        width: rem(40px) !important;
+        max-width: rem(40px) !important;
+    }
+    :global(.numInputWrapper) {
+        :global(.arrowUp){
+            // display: none;       
+        }
+        :global(.arrowDown){
+            // display: none;
+        }
+    }
+
+    :global(.flatpickr-day:hover) {
+        background: #E4EDFF;
+    }
+
+    :global(.flatpickr-monthDropdown-months) {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none;
+
+        background: transparent !important;
+        border: none;
+        outline: none;
+        padding-right: 0 !important;
+        
+    }
+    :global(.flatpickr-weekday) {
+        @include font-style($fs-12 !important, $font-semi-bold !important, #120C30 !important, initial , var(--font-montserrat));
+    }
+    :global(.flatpickr-months) {
+        @include font-style($fs-12 !important, $font-semi-bold !important, #120C30 !important, initial , var(--font-montserrat));
+        background: #E4EDFF;
+        border-radius: rem(12px);
+        margin-bottom: rem(8px);
+    }
+    :global(.flatpickr-prev-month){
+        position: relative !important;
+    }
+    :global(.flatpickr-next-month){
+        position: relative !important;
+    }
+    :global(.prevMonthDay){
+        opacity: 0 !important;
+    }
+    :global(.nextMonthDay){
+        opacity: 0 !important;
+    }

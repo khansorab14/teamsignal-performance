@@ -1,0 +1,82 @@
+.bsPhilosophy {
+  .philosophyCardsListWrap {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40px);
+
+    @include mq-below($sm) {
+      gap: rem(48px);
+    }
+  }
+
+  .philosophyImageWrap {
+    overflow: hidden;
+    width: rem(485px);
+    height: rem(369px);
+
+    @include mq-below($sm) {
+      width: auto;
+      height: rem(270px);
+    }
+  }
+
+  .philosophyCardDescription {
+    @include font-style(
+      $fs-20,
+      $font-normal,
+      $clr-text-banner,
+      initial,
+      var(--font-montserrat),
+      $lh-40
+    );
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+    }
+  }
+
+  .philiosphyCard {
+    display: flex;
+    gap: rem(60px);
+    align-items: center;
+
+    @include mq-below($sm) {
+      flex-direction: column;
+      gap: rem(24px);
+    }
+  }
+
+  .philosophyContentWrap {
+    width: calc(100% - rem(545px));
+    display: flex;
+    flex-direction: column;
+    gap: rem(24px);
+
+    @include mq-below($sm) {
+      width: 100%;
+      gap: rem(12px);
+    }
+  }
+
+  .philosophyCardsListItem {
+    &:nth-child(odd) {
+      .philosophyImageWrap {
+        border-top-left-radius: rem(92px);
+      }
+    }
+    &:nth-child(even) {
+      .philosophyImageWrap {
+        border-bottom-right-radius: rem(92px);
+      }
+
+      .philiosphyCard {
+        flex-flow: row-reverse;
+
+        @include mq-below($sm) {
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}

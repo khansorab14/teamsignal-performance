@@ -1,0 +1,15 @@
+// Print specific styles
+@media print {
+  .printCenterContainer {
+    height: 100vh;
+    display: flex !important; // !important helps override table defaults in print
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    page-break-after: always;
+    
+    // If it's a table row, we may need to force display
+    display: table-row; 
+    vertical-align: middle;
+  }
+}

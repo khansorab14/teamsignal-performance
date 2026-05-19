@@ -1,0 +1,108 @@
+ 
+
+.loginForm{
+    :global(.MuiFormControl-root) {
+                width: 100% !important;
+            }
+            /* Dropdown main button */
+            :global(.MuiList-root) {
+                // background: $clr-white;
+                margin: 0 !important;
+                padding: 0 !important;
+                position: relative;
+            }
+    :global(.MuiInputBase-input) {
+                    @include font-style($fs-14, $font-normal, #0B42BA, initial , var(--font-montserrat), $lh-20);
+                    padding: rem(17px) rem(12px);
+                    border: 1px solid #CBD5E1 ;
+                    @include color-opacity(#19213D, 60% );
+                    
+                }
+            .listTextCustom {
+                @include font-style($fs-14, $font-medium, $clr-black, initial , var(--font-montserrat), $lh-20);
+                @include color-opacity(#19213D, 60%);
+            }
+    
+    :global(.MuiFormControl-root) {
+        width: 100% !important;
+    }
+    /* Dropdown main button */
+    :global(.MuiList-root) {
+        // background: $clr-white;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative;
+    }
+    :global(.MuiListItemText-root){
+        margin: 0 !important;
+    }
+    /* Selected value button */
+    :global(.MuiListItemButton-root) {
+        border-radius: rem(6px) !important;
+        overflow: hidden !important; 
+        @include font-style($fs-14, $font-normal, #0B42BA, initial , var(--font-montserrat), $lh-20);
+        padding: rem(17px) rem(12px);
+        @include color-opacity(#19213D, 60% );
+        &:hover{
+            .itemTextCustom {
+                @include font-style($fs-16 !important, $font-bold !important, #0B42BA !important, initial , var(--font-montserrat), 120%);
+            }
+            background: #E4EDFF;
+        }
+    }
+    .listBox{
+        padding: rem(17px) rem(12px) !important;
+        background: $clr-white;
+        border: 1px solid $clr-border !important;
+        &:hover{
+            background: #F4F9FF !important;
+        }
+    }
+
+    /* Dropdown container */
+    :global(.MuiCollapse-root) {
+        position: absolute;
+        top: rem(55px) !important; 
+        left: 0;
+        right: 0;
+        border-radius: rem(16px) !important;
+        border-top-left-radius: rem(4px) !important;
+        border-top-right-radius: rem(4px) !important;
+        box-shadow: 0px 4px 16.8px 0px #0000004D;
+        background: #F4F9FF;
+        z-index: 5;
+        overflow: hidden;
+    }
+
+    /* Dropdown list */
+    :global(.MuiCollapse-root .MuiList-root) {
+        padding: 0 rem(12px) !important;
+        z-index: 12 ;
+        max-height: rem(204px);
+        overflow: auto;
+    }
+
+    /* Dropdown item */
+    :global(.MuiCollapse-root .MuiButtonBase-root.MuiListItemButton-root) {
+        padding: rem(16px) !important;
+        border-radius: rem(12px) !important;
+        .itemTextCustom {
+            @include font-style(
+                $fs-16 !important,
+                $font-medium !important,
+                $clr-black !important,
+                initial,
+                var(--font-montserrat),
+                $lh-20 !important
+            );
+        }
+        &:hover {
+            .itemTextCustom {
+                @include font-style($fs-16 !important, $font-bold !important, #0B42BA !important, initial , var(--font-montserrat), 120%);
+            }
+            background: #E4EDFF;
+        }
+    }
+
+        
+}

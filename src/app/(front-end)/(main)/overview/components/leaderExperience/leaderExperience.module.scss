@@ -1,0 +1,16 @@
+ 
+
+.bsLeaderExperience{
+    .bottomDesc{
+        @include font-style($fs-18, $font-normal, $clr-text-banner, initial, var(--font-montserrat), $lh-24);
+        text-align: center;
+        max-width: rem(860px);
+        margin: rem(48px) auto 0;
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+            color: $clr-body-text-2;
+            margin: rem(24px) auto 0;
+        }
+    }
+}

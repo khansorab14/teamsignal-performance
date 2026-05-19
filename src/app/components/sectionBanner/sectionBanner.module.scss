@@ -1,0 +1,68 @@
+ 
+
+.bstypExecutionProblem{
+    position: relative;
+    &:before, &:after{
+        content: '';
+        background-image: url('/icons/star-white.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        position: absolute;
+        z-index: 1;
+    }
+    
+    &:before{
+        width: rem(146px);
+        height: rem(149px);
+        top: 0;
+        left: 0;
+
+        @include mq-below($sm){
+            width: rem(97px);
+            height: rem(100px);
+            top: 0;
+            left: auto;
+            right: 0;
+            transform: translate(0, -50%);
+        }
+      }
+      
+      &:after{
+        width: rem(100.94px);
+        height: rem(103.660px);
+        top: 45%;
+        right: 10%;
+        transform: rotate(55deg);
+        opacity:50%;
+
+        @include mq-below($sm){
+            width: rem(58px);
+            height: rem(60px);
+            top: auto;
+            right: 0;
+            bottom: rem(25px);
+            transform: rotate(55deg);
+        }
+    }
+    .bottomTitle{
+        margin-top: rem(32px);
+        @include mq-below($sm){
+            margin-top: rem(20px);
+        }
+    }
+    .actWrap{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: rem(40px);
+        @include mq-below($sm){
+            margin-top: rem(20px);
+        }
+    }
+
+    .bstypExecutionProblemContentWrap{
+        position: relative;
+        z-index: 2;
+    }
+}

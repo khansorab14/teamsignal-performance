@@ -1,0 +1,76 @@
+ 
+
+.bsLeaderSignal{
+    padding-inline: rem(80px);
+
+    @include mq-below($sm){
+        padding-inline: 0;
+    }
+
+    .leaderSignalHeadWrap{
+        text-align: center;
+        margin-block-end: rem(60px);
+
+        @include mq-below($sm){
+            margin-block-end: rem(40px);
+        }
+    }
+
+    .leaderSignalTitle{
+        @include font-style($fs-40, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-60);
+        margin-block-end: rem(12px);
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-36
+        }
+    }
+
+    .leaderSignalDescription{
+        @include font-style($fs-16, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-28);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-20;
+        }
+    }
+
+    .leaderSignalInfo{
+        border-radius: rem(18px);
+        border: 1px solid #68AEFF;
+        @include background-opacity($clr-white, 0.2);
+        padding: rem(12px) rem(32px);
+        @include font-style($fs-16, $font-semi-bold, $clr-white, initial, var(--font-montserrat), $lh-28);
+        display: block;
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-20;
+        }
+    }
+
+    .leaderSignalFootWrap{
+        text-align: center;
+        margin-block-start: rem(60px);
+    }
+
+    .leaderSignalFootAction{
+        margin: 0 auto
+    }
+
+    .leaderSignalFootText{
+        @include font-style($fs-16, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-28);
+        margin-block-start: rem(24px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-20;
+        }
+    }
+
+    
+
+
+
+}

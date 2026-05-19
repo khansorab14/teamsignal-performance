@@ -1,0 +1,49 @@
+ 
+
+.modIconTitle {
+  background-color: $clr-white;
+  border-radius: rem(20px);
+  padding: rem(32px) rem(24px);
+  display: flex;
+  flex-direction: column;
+  gap: rem(20px);
+  height: 100%;
+
+  @include mq-below($sm) {
+    flex-direction: row;
+    align-items: center;
+    padding: rem(16px) rem(20px);
+    gap: rem(12px);
+  }
+
+  .modIconTitleText {
+    @include font-style(
+      $fs-18,
+      $font-bold,
+      $clr-black-2,
+      initial,
+      var(--font-montserrat),
+      $lh-26
+    );
+
+    @include mq-below($sm) {
+      width: calc(100% - rem(64px));
+      font-size: $fs-14;
+      line-height: $lh-22;
+    }
+  }
+
+  .modIconTitleIconWrap {
+    width: rem(100px);
+    height: rem(100px);
+
+    @include mq-below($sm) {
+      width: rem(52px);
+      height: rem(52px);
+    }
+
+    img {
+      object-fit: contain;
+    }
+  }
+}

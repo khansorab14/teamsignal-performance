@@ -1,0 +1,150 @@
+ 
+
+.resultGapTrust{
+    background: linear-gradient(286.39deg, #E68000 -26.99%, #009FDF 12.84%, #003B7F 58.42%);
+    padding: rem(120px) 0;
+    @include mq-below($sm){
+        padding: rem(80px) 0;
+    }
+    .gapTrustHead{
+        text-align: center;
+        margin-bottom: rem(70px);
+        @include mq-below($sm){
+            margin-bottom: rem(40px);
+        }
+    }
+    .gapTitle{
+        @include font-style($fs-48, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-60);
+        margin-bottom: rem(16px); 
+        @include mq-below($sm){
+            @include font-style($fs-30, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-41);
+            margin-bottom: rem(10px); 
+        }   
+    }
+    .gapDesc{
+        @include font-style($fs-16, $font-normal, #D8D8D8, initial, var(--font-montserrat), $lh-28);
+        margin: 0 auto;
+        max-width: rem(1026px);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-normal, #D8D8D8, initial, var(--font-montserrat), $lh-26);
+        }
+    }
+    .recommendedCard{
+        background: #FFFFFF14;
+        backdrop-filter: blur(4px);
+        padding: rem(40px) rem(48px) rem(48px);
+        border-radius: rem(20px);
+        @include mq-below($sm){
+            padding: rem(20px) rem(24px) rem(24px);
+            border-radius: rem(15px);
+        }
+    }
+    .recommendedCard{
+        text-align: center;
+        margin-bottom: rem(16px);
+        @include mq-below($sm){
+            margin-bottom: rem(10px);
+        }
+    }
+    .preTitle{
+        @include font-style($fs-16, $font-semi-bold, #EBA80D, uppercase, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-semi-bold, #EBA80D, uppercase, var(--font-montserrat), $lh-26);
+        }
+    }
+    .recommendedTitle{
+        @include font-style($fs-32, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-40);
+        margin: rem(8px) auto;
+        max-width: 74%;
+
+        @include mq-below($sm){
+            @include font-style($fs-28, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-36);
+            max-width: initial;
+        }   
+    }
+    .recommendedDesc{
+        @include font-style($fs-16, $font-normal, #D8D8D8, initial, var(--font-montserrat), $lh-28);
+        margin-bottom: rem(52px);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-normal, #D8D8D8, initial, var(--font-montserrat), $lh-26);
+            margin-bottom: rem(40px);
+        }
+    }
+    .packageList{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: rem(20px);
+        @include mq-below($sm){
+            grid-template-columns: repeat(1, 1fr);
+            gap: rem(15px);    
+        }
+    }
+    .packageItems{
+        counter-increment: list-counter;
+        background: #1818181F;
+        border-radius: rem(24px);
+        padding: rem(20px) rem(24px);
+        @include mq-below($sm){
+            padding: rem(10px) rem(12px);
+        }
+        &::before{
+            @include font-style($fs-48, $font-bold, $clr-white, initial , var(--font-montserrat), $lh-41);
+            display: block;
+            @include color-opacity($clr-white, 50%);
+            content: "0" counter(list-counter);
+            counter-increment: counter;
+            @include mq-below($sm){
+                @include font-style($fs-32, $font-bold, $clr-white, initial , var(--font-montserrat), $lh-45);
+            }
+        }
+    }
+    .packageTitle{
+        @include font-style($fs-20, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-24);
+        margin: rem(12px) 0;
+        @include mq-below($sm){
+            @include font-style($fs-18, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-22);
+            margin: rem(8px) 0;    
+        }
+    }
+    .packageDesc{
+        @include font-style($fs-16, $font-normal, #DBEAFE, initial, var(--font-montserrat), $lh-24);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-normal, #DBEAFE, initial, var(--font-montserrat), $lh-22);
+        }
+    }
+    .gapGuidence{
+        background: #FFFFFF2E;
+        padding: rem(40px);
+        border-radius: rem(20px);
+        @include mq-below($sm){
+            border-radius: rem(15px);
+            padding: rem(20px);
+        }
+    }
+    .guidenceTitle{
+        @include font-style($fs-24, $font-bold, $clr-white, initial, var(--font-montserrat), $lh-28);
+        margin-bottom: rem(20px);
+        @include mq-below($sm){
+            @include font-style($fs-20, $font-bold, $clr-white, initial, var(--font-montserrat), $lh-24);
+        }
+    }
+    .guidenceDescBtnWrap{
+        display: flex;
+        align-items: center;
+        justify-content:space-between;
+        gap: rem(40px);
+        @include mq-below($sm){
+            gap: rem(40px);
+            flex-direction: column;
+        }
+    }
+    .guidencedesc{
+        max-width: rem(725px);
+        @include color-opacity($clr-white, 80%);
+    }
+    .loginActionBtn{
+        display: flex;
+        align-items: center;
+        gap: rem(4px);
+    }
+}

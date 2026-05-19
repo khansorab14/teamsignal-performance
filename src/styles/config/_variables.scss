@@ -1,0 +1,127 @@
+$clr-white: #ffffff;
+
+$clr-black: #000000;
+$clr-black-2: #000d1e;
+$clr-primary: #013b7f;
+$clr-secondary: #d9862f;
+$clr-tertiary: #f3ede7;
+$clr-text-white: #ffffff;
+$clr-text-primary: #0058bc;
+$clr-text-secondary: #3d3d3d;
+$clr-text-tertiary: #e68000;
+$clr-text-quad: #104189;
+$clr-text-light: #f1f1f1;
+$clr-text-dark: #18181b;
+$clr-text-banner: #6a6a6a;
+$clr-text-active: #015a9d;
+$clr-bg-banner: #044b9e;
+$clr-border: #cbd5e1;
+$clr-error: #fa4343;
+$clr-success: #34d399;
+$clr-bg-light: #e4f2ff;
+$clr-popover-text: #0b42ba;
+
+$clr-banner-desc-clr: #243040;
+$clr-body-text-1: #45556c;
+$clr-body-text-2: #6b6b6b;
+$clr-body-text-3: #383838;
+$clr-body-text-4: #cfd5ec;
+$clr-body-text-5: #e9ecf8;
+$clr-body-text-6: #120c30;
+$clr-body-text-7: #374151;
+$clr-body-text-8: #dbdbdb;
+$clr-body-text-9: #d4d4d4;
+$clr-heading-text-1: #202020;
+$clr-heading-text-2: #0f172b;
+$clr-heading-text-3: #19213d;
+$clr-heading-theme-text-1: #002753;
+$clr-bg-light-2: #f8fafc;
+$clr-bg-light-3: #e2e8f0;
+$clr-bg-light-4: #f2f8ff;
+$clr-bg-light-5: #f7eded;
+$clr-bg-light-6: #e4edff;
+$clr-bg-light-7: #6d6d6d;
+$clr-bg-light-8: #eff6ff;
+$clr-bg-light-9: #9d9d9d;
+$clr-bg-light-10: #d4d4d8;
+$clr-disabled: rgba(0, 0, 0, 0.05);
+
+$font-cursive: var(--font-ephesis);
+// var(--font-montserrat),
+
+/* breakpoints */
+$micro: 320px;
+$mini: 360px;
+$xxxs: 375px;
+$xxs: 416px;
+$xs: 576px;
+$sm: 768px;
+$sm2: 800px;
+$md: 992px;
+$md2: 1024px;
+$lg: 1200px;
+$lg2: 1366px;
+$xl: 1440px;
+$xxl: 1680px;
+$xxxl: 1920px;
+
+/* font sizes */
+$fs-10: rem(10px);
+$fs-12: rem(12px);
+$fs-14: rem(14px);
+$fs-16: rem(16px);
+$fs-18: rem(18px);
+$fs-20: rem(20px);
+$fs-22: rem(22px);
+$fs-24: rem(24px);
+$fs-26: rem(26px);
+$fs-28: rem(28px);
+$fs-30: rem(30px);
+$fs-32: rem(32px);
+$fs-36: rem(36px);
+$fs-40: rem(40px);
+$fs-54: rem(54px);
+$fs-48: rem(48px);
+$fs-60: rem(60px);
+$fs-64: rem(64px);
+$fs-88: rem(88px);
+$fs-100: rem(100px);
+$fs-148: rem(148px);
+
+/* line heights */
+$lh-10: rem(10px);
+$lh-12: rem(12px);
+$lh-14: rem(14px);
+$lh-16: rem(16px);
+$lh-18: rem(18px);
+$lh-20: rem(20px);
+$lh-22: rem(22px);
+$lh-24: rem(24px);
+$lh-26: rem(26px);
+$lh-28: rem(28px);
+$lh-30: rem(30px);
+$lh-32: rem(32px);
+$lh-33: rem(33px);
+$lh-36: rem(36px);
+$lh-40: rem(40px);
+$lh-41: rem(41px);
+$lh-45: rem(45px);
+$lh-48: rem(48px);
+$lh-50: rem(50px);
+$lh-51: rem(51px);
+$lh-52: rem(52px);
+$lh-60: rem(60px);
+$lh-69: rem(69px);
+$lh-80: rem(80px);
+$lh-100: rem(100px);
+
+/* font weights */
+$font-thin: 100;
+$font-extra-light: 200;
+$font-light: 300;
+$font-normal: 400;
+$font-medium: 500;
+$font-semi-bold: 600;
+$font-bold: 700;
+$font-extra-bold: 800;
+$font-black: 900;

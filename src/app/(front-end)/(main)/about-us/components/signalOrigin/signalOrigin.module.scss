@@ -1,0 +1,98 @@
+.bsSignalOrigin {
+  display: flex;
+  flex-direction: column;
+  gap: rem(48px);
+
+  @include mq-below($sm) {
+    gap: rem(32px);
+  }
+
+  .signalOriginBody {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(60px);
+
+    @include mq-below($sm) {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: rem(32px);
+    }
+  }
+
+  .signalOriginImageWrap {
+    height: rem(576px);
+    overflow: hidden;
+    border-top-right-radius: rem(92px);
+    background: linear-gradient(
+      110deg,
+      rgba(1, 59, 127, 1) 40%,
+      rgba(1, 100, 168, 1) 70%,
+      rgba(2, 146, 212, 1) 85%,
+      rgba(114, 144, 113, 1) 100%
+    );
+
+    @include mq-below($sm) {
+      height: rem(416px);
+    }
+  }
+
+  .signalOriginContentWrap {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24px);
+
+    @include mq-below($sm) {
+      gap: rem(12px);
+    }
+  }
+
+  .signalOriginDescription {
+    @include font-style(
+      $fs-16,
+      $font-normal,
+      $clr-primary,
+      initial,
+      var(--font-montserrat),
+      $lh-30
+    );
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+    }
+
+    &.signalOriginDescriptionBold {
+      font-size: $fs-24;
+      line-height: $lh-33;
+      font-weight: $font-bold;
+
+      @include mq-below($sm) {
+        font-size: $fs-20;
+        line-height: $lh-28;
+      }
+    }
+  }
+
+  .signalOriginFooterText {
+    @include font-style(
+      $fs-18,
+      $font-bold,
+      $clr-text-active,
+      initial,
+      var(--font-montserrat),
+      $lh-28
+    );
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+      font-weight: $font-semi-bold;
+    }
+  }
+
+  .signalOriginFooter {
+    padding: rem(16px);
+    border-radius: rem(12px);
+    background-color: $clr-bg-light;
+  }
+}

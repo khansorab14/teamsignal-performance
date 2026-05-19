@@ -1,0 +1,26 @@
+.circularProgressWrap {
+  position: relative;
+  display: inline-flex;
+
+  .circularProgressLabelWrapper {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .circularProgressLabel {
+    @include font-style(
+      $fs-10,
+      $font-semi-bold,
+      $clr-body-text-1,
+      initial,
+      var(--font-montserrat),
+      $lh-12
+    );
+  }
+}

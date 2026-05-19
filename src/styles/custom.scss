@@ -1,0 +1,40 @@
+/* config */
+@import "config/mixin";
+@import "config/variables";
+@import "config/icons";
+
+/* element */
+@import "elements/reset";
+@import "elements/normalize";
+@import "elements/elements";
+
+/* common */
+@import "common/common";
+
+/* base */
+@import "base/base-setup";
+
+/* layout */
+@import "layout/lyt-main";
+@import "layout/lyt-login";
+@import "layout/lyt-result";
+@import "layout/lyt-team-signal";
+@import "layout/lyt-static-content";
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

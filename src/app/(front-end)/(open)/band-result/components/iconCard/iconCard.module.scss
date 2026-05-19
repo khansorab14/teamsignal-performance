@@ -1,0 +1,43 @@
+ 
+
+.modIconCard{
+    background-color: $clr-white;
+    border-radius: rem(24px);
+    padding: rem(40px);
+    display: flex;
+    flex-direction: column;
+    gap: rem(20px);
+    height: 100%;
+
+    @include mq-below($sm){
+        flex-direction: row;
+        align-items: center;
+        padding: rem(16px) rem(20px);
+        gap: rem(12px);
+    }
+
+    .modIconWrap{
+        width: rem(80px);
+        height: rem(80px);
+
+        @include mq-below($sm){
+            width: rem(52px);
+            height: rem(52px);
+        }
+
+        img{
+            object-fit: contain;
+        }
+    }
+
+    .modiconCardDescription{
+        @include font-style($fs-24, $font-bold, $clr-black-2, initial, var(--font-montserrat), $lh-33);
+
+        @include mq-below($sm){
+            width: calc(100% - rem(64px));
+            font-size: $fs-14;
+            line-height: $lh-22;
+        }
+    }
+
+}

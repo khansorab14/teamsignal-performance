@@ -1,0 +1,138 @@
+ 
+
+.bsFaqs{
+    .secCont{
+        padding: 0 rem(20px);
+        z-index: 1;
+        position: relative;
+        @include mq-below($md2){
+            padding: 0;
+            padding-top: rem(90px);
+        }
+        @include mq-below($sm){
+            padding-top: rem(30px);
+        }
+    }
+
+    .tabs{
+        display: flex;
+        gap: rem(6px);   
+        margin-bottom: rem(32px);
+        border-bottom: 2px solid transparent;
+        @include mq-below($sm){
+            width: 100%;
+            position: absolute;
+            top: 0;
+            overflow-x: scroll;
+            gap: rem(10px)
+        }
+    }
+
+    .tabsLink{
+        @include font-style($fs-14,  $font-semi-bold, $clr-body-text-1, uppercase, var(--font-montserrat), $lh-20);
+        padding: rem(6px) rem(10px);
+        cursor: pointer;
+        min-height: initial;
+        @include mq-below($sm){
+            width: max-content;
+            padding: rem(4px) rem(6px);
+        }
+    }
+
+    .activeTab {    
+        color: $clr-text-quad;
+        border-bottom: 2px solid $clr-text-quad;
+    }
+    .item {
+        padding: rem(24px) rem(32px);
+        margin-bottom: rem(8px);
+        background: $clr-white;
+        box-shadow: 0px 4px 14.4px 0px #00000017 ;
+        border-radius: rem(16px) !important;
+        @include mq-below($sm){
+            padding: rem(16px) rem(24px);
+        }  
+        &::before{
+            display: none ;
+        }
+    }
+    .itemTitle{
+        @include font-style($fs-18, $font-bold, $clr-black, initial , var(--font-montserrat),  rem(34.2px));
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-bold, $clr-black, initial , var(--font-montserrat),  rem(24px));
+            max-width: rem(280px);
+        }
+    }
+    .accordionHeader {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: rem(16px);
+        cursor: pointer;
+    }
+
+    .icon {
+        transform: rotateX(180deg);
+        &.activeIcon{
+            transform: rotateX(0deg);
+            transition: all 0.3s ease;
+        }
+    }
+    .content {
+        padding: 0 ;
+        padding-top: rem(16px) ; 
+        margin-top: rem(16px) ;
+        border-top: 1px solid  #D4D4D8;
+
+        p{
+
+            font-size: $fs-16;
+            line-height: $lh-24;
+            padding-inline-end: rem(40px);
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+                padding-inline-end: 0;
+            }
+        }
+    }
+    :global(.MuiAccordion-root) {
+        margin: 0 0 rem(8px) 0;
+
+        &:global(.Mui-expanded) {
+            margin: 0 0 rem(8px) 0 !important;
+        }
+
+        :global(.MuiAccordionSummary-root) {
+            padding: 0;
+            min-height: initial;
+
+            :global(.MuiAccordionSummary-content) {
+                margin: 0 ;
+            }
+        }
+    }
+    :global(.MuiTabs-root ){
+        min-height: initial;
+    }
+    :global(.MuiTabs-scroller){
+        height: 100%;
+    }
+    :global(.MuiTab-root) {
+        margin: 0;
+    }
+    :global(.MuiSvgIcon-root){
+        display: none;
+    }
+
+    :global(.MuiBox-root) {
+        border-bottom: none;
+    }
+
+    :global(.MuiTabScrollButton-root.Mui-disabled) {
+        display: none;
+    }
+
+}

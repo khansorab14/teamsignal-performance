@@ -1,0 +1,65 @@
+ 
+
+.bsWhyBuilt{
+    display: flex;
+    flex-direction: column;
+    gap: rem(24px);
+
+    .whyBuiltTrapCardList{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: rem(8px);
+        margin-block-end: rem(24px);
+
+        @include mq-below($sm){
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    .whyBuiltTitle{
+        margin-block-end: 0;
+    }
+
+    .whyBuiltFullCard{
+        background-color: $clr-white;
+        border-radius: rem(20px);
+        padding: rem(32px);
+        display: flex;
+        flex-direction: column;
+        gap: rem(20px);
+    }
+
+    .whyBuiltFullCardDescription{
+        @include font-style($fs-18, $font-normal, $clr-text-secondary, initial, var(--font-montserrat), $lh-28);
+    }
+
+    .whyBuiltTrapCardListItem{
+        height: 100%;
+    }
+
+    .whyBuiltFullCardBody{
+        display: flex;
+        flex-direction: column;
+        gap: rem(20px);
+    }
+
+    .whyBuiltFullCardHeadIconWrap{
+        width: rem(80px);
+        height: rem(80px);
+
+        img{
+            object-fit: contain;
+        }
+    }
+
+    .whyBuiltFullCardHead{
+        display: flex;
+        align-items: center;
+        gap: rem(10px);
+    }
+
+    .whyBuiltFullCardHeadTitle{
+        @include font-style($fs-26, $font-bold, $clr-black-2, capitalize, var(--font-montserrat), $lh-33);
+    }
+
+}

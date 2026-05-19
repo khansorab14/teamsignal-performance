@@ -1,0 +1,15 @@
+ 
+
+.bsPricing{
+    .PricingList{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: rem(32px);
+        @include mq-below($sm){
+            
+            gap: rem(20px);
+        }
+    }
+    
+
+}

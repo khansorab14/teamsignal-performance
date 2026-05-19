@@ -1,0 +1,16 @@
+//lyt-main
+.lyt-main {
+    position: relative;
+    background-color: $clr-white;
+    color: $clr-black;
+    // padding-block-start: rem(85px);
+    
+}
+
+.lyt-assessement{
+    // padding-block-start: rem(150px);
+    @include mq-below($sm){
+        padding: 0 rem(20px);
+    }
+
+}

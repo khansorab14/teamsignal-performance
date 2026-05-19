@@ -1,0 +1,112 @@
+ 
+
+.bsSectionDividerCard{
+    border-radius: rem(20px);
+    border: 1px solid #68AEFF;
+    // @include background-opacity($clr-white, 0.4);
+    background-color: #EFF7FF;
+    padding: rem(40px);
+    display: grid;
+    grid-template-columns: 0.75fr 3.25fr;
+    gap: rem(24px);
+    align-items: center;
+
+    @include mq-below($sm){
+        grid-template-columns: 1fr;
+    }
+
+    .sectionDividerCardTitleWrap{
+        text-align: left;
+
+        @include mq-below($sm){
+            text-align: center;
+        }
+    }
+
+    .sectionDividerCardTitle{
+        @include font-style($fs-36, $font-bold, $clr-text-quad, initial, var(--font-montserrat), rem(42px));
+
+        @include mq-below($sm){
+            font-size: $fs-24;
+            line-height: $lh-33;
+        }
+    }
+
+    .sectionDividerCardContData{
+        @include font-style($fs-20, $font-normal, $clr-text-quad, initial, var(--font-montserrat), $lh-33);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .sectionDividerCardContInfo{
+        @include font-style($fs-20, $font-semi-bold, $clr-text-quad, initial, var(--font-montserrat), $lh-28);
+        margin-block-start: rem(24px);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .sectionDividerCardContDescription{
+        @include font-style($fs-20, $font-normal, $clr-text-quad, initial, var(--font-montserrat), $lh-33);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+            text-align: center;
+        }
+    }
+
+    .sectionDividerCardContDataItem{
+        position: relative;
+        padding-inline-start: rem(12px);
+
+        &:before{
+            content:'';
+            width: rem(5px);
+            height: rem(5px);
+            border-radius: 100%;
+            background-color: $clr-primary;
+            position: absolute;
+            top: rem(15px);
+            left: 0;
+
+            @include mq-below($sm){
+                top: rem(10px);
+            }
+        }
+    }
+
+    .sectionDividerCardContDataList{
+        display: flex;
+        flex-direction: column;
+        gap: rem(14px);
+    }
+
+    &.bsSectionDividerCardTypTransparent{
+        grid-template-columns: 1fr 3fr;
+        background-color: transparent;
+
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+        }
+
+        .sectionDividerCardTitle{
+            font-size: $fs-48;
+            font-weight: $font-normal;
+
+            :global(.cm-uppercase){
+                font-size: rem(66px);
+                line-height: $lh-80;
+            }
+        }
+
+
+    }
+
+    
+}

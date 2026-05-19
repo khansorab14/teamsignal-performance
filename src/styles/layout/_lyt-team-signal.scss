@@ -1,0 +1,17 @@
+.lyt-team-signal{
+    background: #003B7F;
+    background: linear-gradient(157deg,rgba(0, 59, 127, 1) 0%, rgba(0, 159, 223, 1) 88%, rgba(90, 147, 136, 1) 100%);
+    min-height: 100vh;
+    padding-block-start: rem(156px);
+    padding-block-end: rem(60px);
+
+    @include mq-below($sm){
+        padding: rem(100px) rem(20px) rem(40px) rem(20px);
+    }
+
+    .cm-container{
+        @include mq-below($sm){
+            padding: 0;
+        }
+    }
+}

@@ -1,0 +1,55 @@
+.bsConnect {
+  .desc {
+    @include font-style(
+      $fs-16,
+      $font-medium,
+      $clr-text-white,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+    margin-bottom: rem(24px);
+    @include color-opacity($clr-text-white, 80%);
+  }
+
+  .imageWrap {
+    background: url("/icons/chat.svg") no-repeat;
+    background-size: cover;
+    width: rem(570px);
+    height: rem(338px);
+    display: block;
+    @include mq-below($xs) {
+      width: rem(370px);
+      height: rem(250px);
+    }
+  }
+  .textWrap {
+    margin-bottom: rem(20px);
+    display: flex;
+    flex-direction: column;
+    gap: rem(6px);
+  }
+  .input {
+    @include font-style(
+      $fs-14,
+      $font-normal,
+      $clr-black,
+      initial,
+      var(--font-montserrat),
+      $lh-20
+    );
+    background: $clr-white;
+    border-radius: rem(6px);
+    padding: rem(8px) rem(56px) rem(8px) rem(12px);
+  }
+  .label {
+    @include font-style(
+      $fs-14,
+      $font-medium,
+      $clr-white,
+      initial,
+      var(--font-montserrat),
+      $lh-18
+    );
+  }
+}

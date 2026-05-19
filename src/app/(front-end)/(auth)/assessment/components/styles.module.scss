@@ -1,0 +1,445 @@
+ 
+
+// @import '@/styles/config/mixins';
+// @import '@/styles/config/variables';
+
+.qList {
+  display: flex;
+  justify-content: center;
+  gap: rem(12px);
+
+  @include mq-below($sm){
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 rem(-20px);
+    margin-block-end: rem(24px);
+    padding: 0 rem(20px);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+.qBody{
+  max-width: rem(1000px);
+  margin: 0 auto;
+  height: 100%;
+  background: $clr-white;
+}
+
+.qWrap {
+  transition: opacity 0.3s ease;
+  transition: all 0.3s ease;
+  margin-top: rem(92px);
+  margin-bottom: rem(40px);
+  text-align: left;
+  @include mq-below($sm){
+    margin-top: rem(72px);
+    margin-bottom:rem(80px);
+  }
+  &.visited{
+    opacity: 0;
+    transform: translateY(-20%) translateZ(0);
+    z-index: 0;
+  } 
+
+  &.current {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    z-index: 2;
+    transition-delay: 500ms;
+  }
+
+  &.hide {
+    opacity: 0;
+    top: rem(50px);
+    z-index: 0;
+  }
+}
+
+  .qHead{
+    padding: rem(20px);
+    // margin-block-end: rem(32px);
+    @include mq-below($sm){
+      padding: 0;
+    }
+  }
+  .timerWrap{
+    min-width: rem(70px);
+    display: flex;
+    position: relative;
+
+    p{
+      @include font-style($fs-16, $font-bold, #023B7F , initial, var(--font-montserrat), $lh-20);
+      
+      @include mq-below($xxxs){
+        font-size: $fs-12;
+        line-height: $lh-16;
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  .qItem {
+    // width: rem(140px);
+    flex-shrink: 0;
+    @include mq-below($md2){
+      width: max-content;
+    }
+    @include mq-below($sm){
+      width: auto;
+    }
+  
+    button {
+      @include font-style($fs-16, $font-semi-bold, $clr-text-white, capitalize , var(--font-montserrat), $lh-26);
+      color: $clr-text-white;
+      background: #FFFFFF33;
+      padding: rem(7px) rem(20px);
+      width: 100%;
+      border-radius: rem(100px);
+      @include mq-below($sm){
+        padding: rem(10px) rem(20px);
+        font-size: $fs-14;
+        line-height: $lh-22;
+      }
+    }
+    
+    &.active {
+      button {
+        @include font-style($fs-16, $font-bold, #013C80, capitalize , var(--font-montserrat), $lh-26);
+        background: $clr-white;
+        @include mq-below($sm){
+          @include font-style($fs-16, $font-bold, #013C80, capitalize , var(--font-montserrat), $lh-22);
+        }
+      }
+    }
+
+    &.completed {
+      button {
+        background-color: #10b981; 
+      }
+    }
+  }
+
+  .progressWrap{
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: rem(24px) rem(40px);
+    border-bottom: 1px solid #E2E8F0;
+    @include mq-below($sm){
+      padding: rem(12px) rem(20px);
+    }
+  }
+  .qTopBar{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: rem(16px);
+  }
+  .completeText{
+    margin-right: rem(8px);
+    @include mq-below($sm){
+      margin-right: 0;
+    }
+  }
+  .timer{
+    @include font-style($fs-16, $font-bold, #023B7F, initial, var(--font-montserrat), $lh-20);
+  }
+  .completeText{
+    @include font-style($fs-14, $font-medium, #505050, initial, var(--font-montserrat), $lh-20);
+
+    @include mq-below($xxxs){
+      font-size: $fs-12;
+      line-height: $lh-16;
+    }
+  }
+  .qStatusRow{
+    display: flex;
+    @include mq-below($sm){
+      align-items: center;
+      gap: rem(8px);
+    }
+  }
+  .qCount{
+    @include font-style($fs-20, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-20);
+    @include mq-below($sm){
+      font-size: $fs-16;
+      line-height: $lh-16;
+    }
+
+    @include mq-below($xxxs){
+      font-size: $fs-12;
+      line-height: $lh-16;
+    }
+  }
+  
+  .question{
+    @include font-style($fs-20, $font-bold, #0F172B, initial, var(--font-montserrat), $lh-26);
+    margin-block-end: rem(20px);
+    @include mq-below($sm){
+      @include font-style($fs-16, $font-bold, #0F172B, initial, var(--font-montserrat), $lh-22);
+      margin-block-start: 0;
+      margin-block-end: rem(16px);
+    }
+  }
+
+  .progressBar {
+    width: 100%;
+    height: rem(8px);
+    background-color: $clr-bg-light-3;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+
+    .progressIndicator {
+        display: block;
+        height: 100%;
+        background: linear-gradient(270deg, rgba(230, 128, 0, 0.8) -19.41%, rgba(0, 159, 223, 0.8) 24.21%, rgba(0, 59, 127, 0.8) 74.12%);
+        transition: width 0.4s ease-in-out; 
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+      }
+  }
+  .optionList{
+    border-radius: rem(24px);
+    border: 1px solid #CBD5E1;
+    overflow: hidden;
+
+  }
+  
+  .actWrap{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: #F2F8FF;
+    border-bottom-left-radius: rem(24px);
+    border-bottom-right-radius: rem(24px);
+    padding: rem(20px) rem(40px);
+    display: flex;
+    justify-content: space-between;
+  }
+  .prevBtn{
+    @include font-style($fs-16, $font-semi-bold, #023B7F, initial, var(--font-montserrat), $lh-30);
+    border: 2px solid #023B7F;
+    padding: rem(7px) rem(31px);
+    border-radius: rem(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(8px);
+    &:hover{
+      border: 2px solid #023B7F;
+      box-shadow: #023B7F;
+    }
+  }
+  .btnTitle{
+    @include mq-below($sm){
+      display: none;
+    }
+  }
+  .nextBtn{
+    @include font-style($fs-16, $font-semi-bold, $clr-text-white, initial, var(--font-montserrat), $lh-30);
+    background: #F7A92E;
+    background: linear-gradient(90deg, rgba(247, 169, 46, 1) 0%, rgba(230, 128, 0, 1) 100%);
+    @include transition(all, 0.3s, ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(8px);
+    border-radius: rem(8px);
+    &:hover{
+      background: linear-gradient(0deg, rgba(247, 169, 46, 1) 100%, rgba(230, 128, 0, 1) 0%);
+    }
+    padding: rem(7px) rem(31px);
+  }
+  .nextBtn:disabled {
+    opacity: 0.5;
+    background: #C1C1C1;
+    color: $clr-text-white;
+    cursor: not-allowed;
+    .iconRight{
+      @include background-opacity($clr-white, 1);
+    }
+  }
+  .prevBtn:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .radioWrap{
+    display: flex;
+    align-items: center;
+    gap: rem(10px);
+    border-bottom: 1px solid #CBD5E1;
+    &:hover {
+      background: #F1FFF6; 
+      cursor: pointer;
+    }
+    @include mq-below($sm){
+      align-items: flex-start;  
+      padding: rem(16px) rem(12px);
+    }
+    &:last-child{
+      border-bottom: none;
+    }
+    input{
+      width: rem(24px);
+      height: rem(24px);
+      position: relative;
+      overflow: hidden;
+      margin-left: rem(20px);
+      cursor: pointer;
+      @include mq-below($sm){
+        margin-left: 0;
+        margin-top: 0;
+      }
+      &:checked::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: url("/icons/radio-check.svg") center/cover no-repeat;
+        background-color: $clr-white;
+        border-radius: 50%;
+      }
+    }
+    &.active {
+      background: #F1FFF6; 
+    }
+  }
+  .label{
+    flex-grow: 1;
+    @include font-style($fs-16, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-24);
+    padding: rem(16px) rem(24px) rem(16px) 0;
+    display: flex;
+    align-items: center;
+    gap: rem(10px);
+    cursor: pointer;
+    @include mq-below($sm){
+      @include font-style($fs-12, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-20);
+      padding: 0;
+      width: calc(100% - rem(28px));
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  .level{
+    @include font-style($fs-12, $font-bold, $clr-text-white, capitalize, var(--font-montserrat), $lh-24);
+    width: rem(90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: rem(100px);
+    padding: rem(2px) rem(9px);
+    background: #023B7F;
+
+      &.never {
+        background: #F6D5D5;
+        color: #C71A1A;
+      }
+
+      &.rarely {
+        background: #FFEBE2;
+        color: #E68000;
+      }
+
+      &.sometimes {
+        background: #FFF7CF;
+        color: #FAA41B;
+      }
+
+      &.often {
+        background: #E4FFDE;
+        color: #00943B;
+      }
+
+      &.always {
+        background: #E3F1FF;
+        color: #015A9D;
+      }
+  }
+
+  .modalActions{
+    margin-block-start: rem(40px);
+  }
+
+  .completionWrap{
+    display: flex;
+    gap: rem(24px);
+
+
+    .completeTextSm{
+      @include font-style($fs-14, $font-semi-bold, $clr-black-2, initial, var(--font-montserrat), $lh-20);
+      text-align: right;
+      max-width: rem(250px);
+      // border-right: 1px solid $clr-border;
+      position: relative;
+
+      &:before{
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background-color: $clr-border;
+        right: rem(-12px);
+      }
+    }
+
+
+    .completeText{
+      margin: 0;
+      text-align: left;
+      color: $clr-primary;
+    }
+
+    .percentageText{
+      font-size: $fs-24;
+    }
+
+  }
+
+  
+
+  // Modal
+  .modalOverlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(24px);
+    background: #0000004D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    @include mq-below($sm){
+      padding: 0 rem(20px);
+    }
+    .modalBox {
+      max-width: rem(900px);
+      width: 100%;
+    }
+  
+    .cancelBtn{
+      margin: 0 auto;
+      display: block; 
+    }
+    
+    .confirmBtn {
+      @include font-style($fs-16, $font-semi-bold, #FC8C01, initial, var(--font-montserrat), $lh-24);
+      display: block; 
+      margin: 0 auto;
+      margin-top: rem(20px);
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+}

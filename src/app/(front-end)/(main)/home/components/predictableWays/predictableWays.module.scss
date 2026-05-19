@@ -1,0 +1,250 @@
+ 
+
+// .bsPredictableWays{}
+
+.bsProcess{
+    border-radius: rem(32px);
+    padding: rem(40px) rem(60px);  
+    background: linear-gradient(-64deg,rgba(32, 109, 224, 1) 0%, rgba(32, 109, 224, 0) 28%, rgba(32, 109, 224, 0) 71%, rgba(32, 109, 224, 1) 100%);
+    position: relative;
+    $border-width: 1px;
+    padding-block-end: rem(100px);
+
+
+    @include mq-below($sm){
+        padding: rem(10px) rem(12px) rem(32px) rem(12px);  
+    }
+
+    &:before{
+        content: '';
+        position: absolute;
+        left: $border-width;
+        right: $border-width;
+        top:$border-width;
+        bottom: $border-width;
+        background-color: $clr-white;
+        border-radius: rem(32px);
+        z-index: 0;
+    }
+
+    .processCanvas{
+        position: relative;
+        z-index: 1;
+    }
+
+    .processActionBtn{
+        display: inline-block;
+    }
+
+    .processFoot{
+        text-align: center;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: rem(-166px);
+
+        @include mq-below($sm){
+            position: relative;
+            bottom: 0;
+            left: auto;
+            right:auto;
+        }
+    }
+
+    .processDesc{
+        @include font-style($fs-18, $font-normal, $clr-text-banner, initial, var(--font-montserrat), $lh-24);
+        max-width: rem(860px);
+        margin: 0 auto rem(24px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+    }
+
+    .processHead{
+        text-align: center;
+        margin-block-end: rem(32px);
+        position: absolute;
+        top: rem(-65px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        background-color: $clr-white;
+
+        @include mq-below($sm){
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: translateX(0);
+        }
+    }
+
+    .processTitle{
+        @include font-style($fs-32, $font-bold, $clr-text-quad, capitalize, var(--font-montserrat), $lh-45);
+        @include mq-below($sm){
+            font-size: $fs-24;
+            line-height: $lh-28;
+            padding-inline: rem(20px);
+        }
+    }
+
+    .processCont{
+        margin-block-end: rem(44px);
+        position: relative;
+
+        &:before{
+            content: '';
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23D5D5D5FF' stroke-width='4' stroke-dasharray='2%2c 8' stroke-dashoffset='0' stroke-linecap='butt'/%3e%3c/svg%3e");
+            border-radius: 1px;
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            top: 33%;
+        }
+    }
+
+    .processCount{
+        @include font-style($fs-88, $font-bold, transparent);
+        background: -webkit-linear-gradient(#eee, #333);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        @include mq-below($sm){
+            font-size: $fs-64;  
+            width: 25%;
+            text-align: center;
+        }
+
+        &.typ0{
+            background: linear-gradient(180deg,#FFEF5E 0%, #FED23F 53%);
+            background-clip: text;
+        }
+
+        &.typ1{
+            background: linear-gradient(180deg,#FFF171 0%, #FEB40F 53%);
+            background-clip: text;
+        }
+
+        &.typ2{
+            background: linear-gradient(180deg,#FFE500 0%, #fc9801 53%);
+            background-clip: text;
+        }
+
+        &.typ3{
+            background: linear-gradient(180deg,#FEBD01 0%, #EC6701 53%);  
+            background-clip: text;
+        }
+    }
+
+    .prcocessCardTitle{
+        @include font-style($fs-20, $font-extra-bold, $clr-text-quad, uppercase);
+        margin-block-end: rem(8px);
+
+         @include mq-below($sm){
+            font-size: $fs-18;
+            line-height: $lh-20;
+        }
+    }
+
+    .processCardDesc{
+        @include font-style($fs-14, $font-medium, $clr-text-banner, capitalize, var(--font-montserrat), $lh-20);
+        opacity: 0.7;
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-22;
+        }
+    }
+
+    .processCardStageText{
+        display: block;
+        @include font-style($fs-14, $font-medium, #494949, uppercase);
+    }
+
+    .processCard{
+        background-color: $clr-white;
+        border-radius: rem(24px);
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        
+    }
+
+    .processListItem{
+        position: relative;
+
+        &:after{
+            content:'';
+            width: rem(24px);
+            height: rem(24px);
+            background: url('/icons/arrow-right-new.svg') no-repeat 0 0 transparent;
+            background-size: contain;
+            position: absolute;
+            right: -26%;
+            top: 50%;
+            transform: translateX(-50%);
+
+            @include mq-below($sm){
+                top: auto;
+                bottom: rem(-50px);
+                right: auto;
+                left: 46%;
+                transform: rotate(90deg) translateX(-50%) translateY(0) ;
+                z-index: 5;
+            }
+        }
+
+        &:last-child{
+            &:after{
+                content:none;
+            }
+            
+        }
+
+    }
+
+    .processItem{
+        background-color: $clr-white;
+        box-shadow: 0px 20px 24.6px 0px #7676761a ;   
+        border-radius: rem(24px);
+        padding: rem(28px) rem(24px); 
+        background: linear-gradient(-64deg,rgba(235, 247, 255, 1) 0%, rgba(32, 109, 224, 0) 28%, rgba(32, 109, 224, 0) 71%, rgba(235, 247, 255, 1) 100%);
+        position: relative;
+        height: 100%;
+
+        @include mq-below($sm){
+            padding: rem(20px) rem(18px); 
+        }
+
+        &:before{
+            content: '';
+            position: absolute;
+            left: $border-width;
+            right: $border-width;
+            top:$border-width;
+            bottom: $border-width;
+            background-color: $clr-white;
+            border-radius: rem(24px);
+            z-index: 0;
+        }
+
+        
+
+    }
+
+
+    .processListWrap{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: rem(64px);
+
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+            gap: rem(40px);
+        }
+    }
+
+
+}

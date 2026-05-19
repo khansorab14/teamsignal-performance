@@ -1,0 +1,45 @@
+ 
+
+.popoverAccordion{
+    max-width: rem(520px);
+    :global(.MuiPaper-elevation ){
+        border-radius: rem(12px) !important;
+    }
+    :global(.MuiButtonBase-root-MuiAccordionSummary-root){
+        min-height: initial !important;
+        padding: 0;
+        &:hover{
+            margin: 0;
+            min-height: initial !important;
+            :global(.MuiTypography-root){
+                @include font-style($fs-16, $font-bold, #0B42BA, capitalize, var(--font-montserrat), 120%);
+                background: #E4EDFF;
+            }
+        }
+    }
+    :global(.MuiAccordionDetails-root),
+    :global(.MuiList-root){
+        margin: 0;
+        padding: 0;
+    }
+    :global(.MuiAccordionSummary-content){
+        min-height: initial !important;
+        padding: rem(16px) 0;
+        margin: 0 !important;
+        &:hover{
+            min-height: initial !important;
+            // background: #E4EDFF;
+        }
+    }
+    // :global(.Mui-expanded){
+    :global(.MuiAccordionSummary-gutters){
+        min-height: rem(48px) !important;
+        border-radius: rem(16px);
+    }
+    :global(.MuiTypography-root){
+        @include font-style($fs-16, $font-semi-bold, #120C30, capitalize, var(--font-montserrat), 120%);
+        &:hover{
+            @include font-style($fs-16, $font-bold, #0B42BA, capitalize, var(--font-montserrat), 120%);
+        }
+    }
+}

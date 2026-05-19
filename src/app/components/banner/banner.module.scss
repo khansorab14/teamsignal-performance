@@ -1,0 +1,407 @@
+ 
+
+.bsBanner {
+  :global(.swiper-pagination) {
+    // display: none;
+    left: auto !important;
+    right: rem(80px);
+    top: 50% !important;
+    transform: translateY(-25%);
+    display: flex;
+    flex-direction: column;
+    gap: rem(8px);
+    width: auto !important;
+    height: auto !important;
+    overflow:hidden;
+
+    @include mq-below($sm) {
+      flex-direction: row;
+      left: 0 !important;
+      right: 0 !important;
+      top: auto !important;
+      bottom: 20px !important;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    :global(.swiper-pagination-bullet) {
+      width: rem(7px);
+      background: $clr-white;
+      border-radius: rem(5px);
+      @include transition(all, 0.3s, ease);
+
+      @include mq-below($sm) {
+        background: $clr-secondary;
+      }
+
+      &:global(.swiper-pagination-bullet-active) {
+        height: rem(40px);
+
+        @include mq-below($sm) {
+          height: auto;
+          width: rem(30px);
+        }
+      }
+    }
+  }
+
+  .bannerTitle {
+    @include font-style($fs-54, $font-bold, $clr-text-primary, initial);
+    // padding: 0 rem(30px);
+    margin-block-end: rem(16px);
+    padding-inline-end: rem(150px);
+    letter-spacing: rem(-1px);
+
+    @include mq-below($sm) {
+      padding: 0 rem(20px);
+      font-size: $fs-32;
+      line-height: $lh-36;
+      margin-block-end: rem(12px);
+    }
+  }
+
+  .bannerDesc {
+    @include font-style(
+      $fs-18,
+      $font-normal,
+      $clr-banner-desc-clr,
+      initial,
+      var(--font-montserrat),
+      $lh-28
+    );
+
+    @include mq-below($sm) {
+      padding: 0 rem(20px);
+      font-size: $fs-12;
+      line-height: $lh-20;
+    }
+  }
+
+  .infoWrap {
+    &.typCenter {
+      .bannerDesc {
+        max-width: rem(800px);
+        margin: 0 auto rem(24px);
+      }
+    }
+  }
+
+  .bannerBtn {
+    margin-block-end: rem(16px);
+    display: inline-block;
+
+    @include mq-below($sm) {
+      // margin-block-end: rem(12px);
+      margin-block-end: 0;
+    }
+  }
+
+  .bannerActionWrap {
+    display: flex;
+    align-items: center;
+    gap: rem(12px);
+    @include mq-below($sm) {
+      // justify-content: center;
+      // display: grid;
+      // grid-template-columns: 0.8fr 1.2fr;
+      display: flex;
+    }
+
+    @include mq-below($xxxs){
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .metaInfo {
+    display: flex;
+    align-items: center;
+    // justify-content: center;
+    gap: rem(20px);
+    @include font-style($fs-14, $font-medium, $clr-text-primary);
+
+    @include mq-below($sm) {
+      font-size: $fs-12;
+      line-height: $lh-16;
+      // color: $clr-white;
+      flex-wrap: wrap;
+      margin-block-start: rem(10px);
+      padding-inline: 0;
+      gap: 0 rem(20px);
+    }
+  }
+
+  .metaInfoItem {
+    position: relative;
+
+    &:not(:last-child) {
+      &:after {
+        content: "";
+        width: 4px;
+        height: 4px;
+        background-color: $clr-text-primary;
+        border-radius: 50%;
+        position: absolute;
+        right: rem(-12px);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+
+    &:nth-child(2) {
+      &:after {
+        @include mq-below($sm) {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .bsBannerSlide {
+    $self: &;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+
+    @include mq-below($sm) {
+      height: 80vh;
+    }
+
+    @include mq-below($xxxs){
+      height: 90vh;
+    }
+
+    .videoWrap,
+    .imgWrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .contentWrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: rem(100px);
+      z-index: 1;
+      transition: all 0.8s ease 0.5s;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .infoWrap {
+      max-width: rem(1074px);
+      margin: 0 auto;
+      padding: 0 rem(50px);
+
+      @include mq-below($sm) {
+        padding: 0 rem(20px);
+      }
+
+      &.typCenter {
+        text-align: center;
+
+        .bannerActionWrap {
+          justify-content: center;
+
+          @include mq-below($sm) {
+            margin-block-end: rem(10px);
+            display: inline-flex;
+          }
+        }
+
+        .bannerTitle {
+          padding-inline-end: 0;
+        }
+
+        .metaInfo {
+          justify-content: center;
+          @include mq-below($sm){
+            padding-inline: rem(20px);
+          }
+        }
+      }
+    }
+
+    &.contentLeft {
+      position: relative;
+      &:before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 75%;
+        background: #009fdf;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 159, 223, 0.12) 15%,
+          rgba(0, 59, 127, 1) 45%,
+          rgba(0, 59, 127, 0.88) 89%,
+          rgba(255, 255, 255, 0.66) 100%
+        ); 
+        z-index: 1;
+        display: none;
+
+        @include mq-below($sm) {
+          display: block;
+          top:0;
+          height: 100%;
+        }
+      }
+      .contentWrap {
+        left: rem(130px);
+        right: auto;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%) translateX(-10px);
+        padding-inline: 0;
+        opacity: 0;
+        transition: all 0.8s ease 0.5s;
+
+        @include mq-below($sm) {
+          // transform: translateY(0);
+          top: auto;
+          bottom: rem(60px);
+          left: 0;
+          right: 0;
+          padding-inline: rem(20px);
+          transform: translateY(10px) translateX(0);
+        }
+      }
+
+      .bannerTitle,
+      .bannerDesc {
+        color: $clr-text-white;
+        padding-inline: 0;
+
+        // @include mq-below($sm){
+        //     color: $clr-text-quad;
+        // }
+      }
+
+      .metaInfo {
+        // color: $clr-text-quad;
+
+        @include mq-below($sm){
+          color: $clr-white;
+        }
+      }
+
+      .metaInfoItem {
+
+        &:not(:last-child) {
+          &:after {
+            @include mq-below($sm){
+              background-color: $clr-white;
+            }
+          }
+        }
+
+        &:nth-child(2) {
+          &:after {
+            @include mq-below($sm) {
+              display: block;
+            }
+          }
+        }
+      }
+
+      .infoWrap {
+        max-width: rem(765px);
+        padding-inline: 0;
+
+        @include mq-below($sm) {
+          // text-align: center;
+          max-width: initial;
+          width: 100%;
+        }
+      }
+
+      .bannerDesc {
+        margin-block-end: rem(24px);
+      }
+
+      .imgWrap {
+        img {
+          @include mq-below($sm) {
+            object-position: right center;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+
+    .videoWrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+
+      &:before{
+        content:'';
+        position: absolute;
+        inset:0;
+        background: $clr-white;
+        background: linear-gradient(0deg,rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 60%);
+      }
+    }
+
+    .videoTagObject {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .videoYoutubeObject {
+      width: 100vw;
+      height: 100%;
+    }
+  }
+
+  :global(.swiper-slide) {
+    &:global(.swiper-slide-active) {
+      .bsBannerSlide {
+        .contentWrap {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        &.contentLeft {
+          .contentWrap {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0px);
+
+            @include mq-below($sm) {
+              transform: translateY(0);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.bannerTypSm {
+    position: relative;
+
+    &:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: rem(80px);
+      background: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      z-index: 1;
+    }
+
+    .bsBannerSlide {
+      height: 70vh;
+    }
+  }
+}

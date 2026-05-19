@@ -1,0 +1,32 @@
+.bsWhatBringToLeader {
+  .privacybelowText {
+    @include font-style(
+      $fs-16,
+      $font-medium,
+      $clr-heading-theme-text-1,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+    margin-top: rem(28.68px);
+    text-align: center;
+    color: $clr-body-text-7;
+    @include mq-below($sm) {
+      @include font-style(
+        $fs-12,
+        $font-medium,
+        $clr-heading-theme-text-1,
+        initial,
+        var(--font-montserrat),
+        $lh-24
+      );
+      margin-top: rem(28px);
+      position: relative;
+      z-index: 2;
+    }
+  }
+  .privacyLink {
+    color: $clr-text-primary;
+    text-transform: capitalize;
+  }
+}

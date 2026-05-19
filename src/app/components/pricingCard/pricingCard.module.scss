@@ -1,0 +1,271 @@
+ 
+
+.pricingItem {
+  backdrop-filter: blur(4px);
+  background: #ffffff14;
+  padding: rem(40px) rem(48px);
+  border-radius: rem(20px);
+  position: relative;
+  text-align: center;
+
+  @include mq-below($sm) {
+    padding: rem(32px) rem(16px);
+    border-radius: rem(20px);
+    text-align: left;
+  }
+
+  &.active {
+    border: 2px solid #f8a92e;
+  }
+}
+
+.badge {
+  @include font-style(
+    $fs-14,
+    $font-bold,
+    $clr-text-white,
+    uppercase,
+    var(--font-montserrat),
+    $lh-18
+  );
+  width: max-content;
+  padding: rem(7px) rem(29px);
+  position: absolute;
+  top: rem(-17px);
+  right: 50%;
+  transform: translateX(50%);
+  background: linear-gradient(90deg, #f7a92e 0%, #e68000 55.88%);
+  border-radius: rem(100px);
+  @include mq-below($sm) {
+    @include font-style(
+      $fs-12,
+      $font-bold,
+      $clr-text-white,
+      uppercase,
+      var(--font-montserrat),
+      $lh-16
+    );
+    right: auto;
+    left: rem(16px);
+    transform: translateX(0);
+  }
+}
+.pricingTitle {
+  @include font-style(
+    $fs-24,
+    $font-bold,
+    $clr-text-white,
+    capitalize,
+    var(--font-montserrat),
+    $lh-24
+  );
+  margin-bottom: rem(12px);
+
+  @include mq-below($sm) {
+    font-size: $fs-18;
+    line-height: $lh-24;
+    margin-bottom: rem(6px);
+  }
+}
+.pricingDesc {
+  @include font-style(
+    $fs-16,
+    $font-normal,
+    #d8d8d8,
+    initial,
+    var(--font-montserrat),
+    $lh-24
+  );
+
+  @include mq-below($sm) {
+    font-size: $fs-12;
+    line-height: $lh-20;
+  }
+}
+
+.pricingDescriptionWrap {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24px);
+  transition: all 0.3s ease;
+}
+
+.pricingSubTitle {
+  @include font-style(
+    $fs-20,
+    $font-medium,
+    $clr-text-white,
+    capitalize,
+    var(--font-montserrat),
+    $lh-24
+  );
+  @include mq-below($sm) {
+    font-size: $fs-14;
+    line-height: $lh-24;
+  }
+}
+.Pricing {
+  @include font-style(
+    $fs-48,
+    $font-bold,
+    $clr-text-white,
+    capitalize,
+    var(--font-inter),
+    rem(64px)
+  );
+
+  @include mq-below($sm) {
+    font-size: $fs-36;
+    line-height: $lh-40;
+  }
+}
+
+.priceWrap {
+  margin-block-end: rem(32px);
+
+  @include mq-below($sm) {
+    margin-block-end: rem(20px);
+  }
+}
+
+.packBenefits {
+  background: #00136033;
+  padding: rem(24px);
+  border-radius: rem(16px);
+  margin-bottom: rem(32px);
+  min-height: rem(340px);
+  text-align: left;
+  @include mq-below($sm) {
+    padding: rem(16px) rem(12px);
+    border-radius: rem(16px);
+    margin-bottom: rem(20px);
+    min-height: rem(325px);
+  }
+}
+.benefitTitle {
+  @include font-style(
+    $fs-12,
+    $font-semi-bold,
+    $clr-text-white,
+    uppercase,
+    var(--font-montserrat),
+    $lh-16
+  );
+  margin-bottom: rem(16px);
+  @include mq-below($sm) {
+    margin-bottom: rem(8px);
+    letter-spacing: 1.2px;
+  }
+}
+.benefitItems {
+  @include font-style(
+    $fs-14,
+    $font-normal,
+    $clr-text-white,
+    initial,
+    var(--font-montserrat),
+    $lh-20
+  );
+  margin-bottom: rem(20px);
+  padding-left: rem(32px);
+  position: relative;
+  @include mq-below($sm) {
+    @include font-style(
+      $fs-12,
+      $font-normal,
+      $clr-text-white,
+      initial,
+      var(--font-montserrat),
+      $lh-18
+    );
+    padding-left: rem(28px);
+    margin-bottom: rem(6px);
+  }
+}
+.pricingIcon {
+  content: "";
+  height: rem(20px);
+  width: rem(20px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  @include mq-below($sm) {
+    height: rem(16px) !important;
+    width: rem(16px) !important;
+  }
+}
+.actWrap {
+  width: 100%;
+}
+.pricingBtn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: rem(12px);
+  @include mq-below($sm) {
+    @include font-style(
+      $fs-14,
+      $font-semi-bold,
+      $clr-text-white,
+      initial,
+      var(--font-montserrat),
+      $lh-22
+    );
+    padding: rem(8px) !important;
+  }
+}
+
+.contentDivider {
+  display: block;
+  margin-block: rem(32px);
+  height: 2px;
+  background: $clr-white;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 1) 53%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+
+  &.hideContentDivider {
+    background: transparent;
+    margin-block: rem(16px);
+
+    @include mq-below($sm) {
+      margin-block: rem(10px);
+      height: 1px;
+    }
+  }
+}
+
+// .bsPricing{
+.PricingList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rem(32px);
+  @include mq-below($sm) {
+    grid-template-columns: 1fr;
+    gap: rem(20px);
+  }
+}
+
+.pricingCardSwiper {
+  overflow: visible !important;
+  @include mq-below($sm){
+    padding:rem(20px) 0 !important;
+    margin:0 rem(-20px);
+  }
+  
+}
+
+.pricingCardSwiperSlide {
+  width: 95% !important;
+}
+
+.pricingCardCustomSwiperWrapper{
+  padding: 0 rem(20px);
+  margin: 0 rem(-20px);
+  overflow: hidden !important;
+}
+
+// }

@@ -1,0 +1,439 @@
+ 
+
+.bsBandData{
+    .bandDataBody{
+        position: relative;
+    }
+
+    .bandDataActionStickyWrap{
+        // position: sticky;
+        // bottom: rem(32px);
+        // left: 0;
+        // right: 0;
+
+        position: relative;
+        max-width: rem(1180px);
+        width: calc(100vw - rem(260px));
+        bottom: auto;
+        margin: 0 auto;
+        z-index: 2;
+        transition: all 0.3s ease;
+
+        @include mq-below($sm){
+            width: auto;
+            max-width: initial;
+        }
+
+        &.stickyActive{
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: $clr-bg-banner;
+            width: 100%;
+            max-width: initial;
+
+            @include mq-below($sm){
+                max-width: initial;
+                width: auto;
+            }
+
+            .modStabilizeTeam{
+                max-width: rem(1180px);
+                width: calc(100vw - rem(260px));
+                margin: 0 auto;
+
+                @include mq-below($sm){
+                    width: auto;
+                    max-width: initial;
+                }
+            }
+        }
+    }
+
+    .bandDataHead{
+        text-align: center;
+        margin-block-end: rem(40px);
+
+        @include mq-below($sm){
+            margin-block-end: rem(32px);
+        }
+
+    }
+
+    .bandDataLabel{
+        @include font-style($fs-16, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-30);
+        padding: rem(2px) rem(16px);
+        background-color: $clr-text-quad; 
+        display: inline-block;
+        border-radius: rem(30px);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+            margin-block-end: rem(16px);
+        }
+    }
+
+    .bandDataHeadTitle{
+        @include font-style($fs-48, $font-normal, $clr-text-quad, capitalize, var(--font-montserrat), $lh-51);
+        margin-block-end: rem(12px);
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-33;
+        }
+    }
+
+    .bandDataHeaderDescription{
+        @include font-style($fs-18, $font-normal, $clr-text-quad, initial, var(--font-montserrat), $lh-28);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+            padding-inline: rem(30px);
+        }
+    }
+
+    .bandDataCard{
+        border-radius: rem(32px);
+        border: 1px solid #FFD167;
+        background-color: #FFFAEB;
+        padding: rem(40px) rem(48px);
+        text-align: center;
+        margin-block-end: rem(32px);
+
+        @include mq-below($sm){
+            padding: rem(24px) rem(20px);
+        }
+    }
+
+    .bandDataCardTitle{
+        @include font-style($fs-48, $font-normal, #18181B, capitalize, var(--font-montserrat), $lh-60);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-33;
+            text-align: center;
+        }
+
+        :global(.cm-bold){
+            @include mq-below($sm){
+                display: block;
+            }
+        }
+    }
+
+    .bandDataCardDescription{
+        @include font-style($fs-20, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-36);
+        padding-inline: rem(100px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+            padding-inline: 0;
+        }
+    }
+
+    .bandDataSectionItem{
+        padding-block: rem(72px);
+
+        @include mq-below($sm){
+            padding-block: rem(40px);
+        }
+        
+
+        &:first-child{
+            padding-block-start: 0;
+        }
+
+        &.bandDataSectionDivider{
+            position: relative;
+            &:before{
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: rem(1px);
+                background: #F4F9FF;
+                background: linear-gradient(90deg,rgba(244, 249, 255, 1) 0%, rgba(43, 136, 203, 1) 50%, rgba(244, 249, 255, 1) 100%);
+            }
+            
+        }
+    }
+
+    .bandDataGridSection{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: rem(12px);
+
+        @include mq-below($sm){
+            grid-template-columns: repeat(1,1fr);
+            gap: rem(8px);
+        }
+    }
+
+    .bandDataBgCard{
+        border-radius: rem(40px);
+        padding: rem(40px);
+        background: #003B7F;
+        background: linear-gradient(157deg,rgba(0, 59, 127, 1) 0%, rgba(0, 159, 223, 1) 88%, rgba(90, 147, 136, 1) 100%);
+
+        @include mq-below($sm){
+            border-radius: rem(32px);
+            padding: rem(32px) rem(16px);
+        }
+
+        &.bandDataBgCardTransparent{
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+
+            .bandDataRowSectionContWrapTitle, .bandDataBgCardDescription{
+                color: $clr-text-quad;
+            }
+
+            .bandDataRowSectionContWrapTitle{
+                // padding-inline-end: rem(120px);
+
+                @include mq-below($sm){
+                    text-align: center;
+                    padding-inline-end: 0;
+                }
+            }
+
+            .bandDataBgCardLabel{
+                border: 1px solid #68AEFF;
+                @include background-opacity(#C9DFFF, 0.79);
+                text-align: left;
+                @include font-style($fs-20, $font-semi-bold, $clr-primary, initial, var(--font-montserrat), $lh-28);  
+                
+                @include mq-below($sm){
+                    padding: rem(24px) rem(20px);
+                    font-size: $fs-14;
+                    line-height: $lh-24;
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    .bandDataBgCardLabel{
+        padding: rem(24px);
+        text-align: center;
+        @include background-opacity(#044B9E, 0.4);
+        border-radius: rem(16px);
+        @include font-style($fs-20, $font-bold, $clr-white, initial, var(--font-montserrat), $lh-30);       
+        margin-block-end: rem(32px);
+
+        @include mq-below($sm){
+            padding: rem(24px) rem(20px);
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+    }
+
+    .bandDataBgCardDescription{
+        @include font-style($fs-18, $font-normal, #D8D8D8, initial, var(--font-montserrat), $lh-28);      
+        
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+    }
+
+    .bandDataRowSectionContWrapDescriptionWrap{
+        display: flex;
+        flex-direction: column;
+        gap: rem(16px);
+
+        @include mq-below($sm){
+            text-align: left;
+        }
+    }
+
+    .bandDataRowSectionContWrapTitle{
+        margin-block-end: rem(32px);
+        @include font-style($fs-48, $font-normal, $clr-white, capitalize, var(--font-montserrat), $lh-60);
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-33;
+            margin-block-end: rem(24px);
+        }
+
+    }
+
+    .bandDataRowSectionImageWrap{
+        width: rem(490px);
+        height: rem(488px);
+        border-radius: rem(43px);
+        overflow: hidden;
+
+        @include mq-below($sm){
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1/1;
+        }
+
+        img{
+            object-fit: cover;
+        }
+    }
+
+    .bandDataRowSection{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: rem(20px);
+        margin-block-end: rem(60px);
+
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+            gap: rem(24px);
+        }
+    }
+
+    .bandDataSectionHead{
+        text-align: center;
+        margin-block-end: rem(48px);
+
+        .bandDataSectionDescription{
+            max-width: rem(860px);
+            margin: 0 auto;
+        }
+    }
+
+    .bandDataSectionTitle{
+        @include font-style($fs-48, $font-normal, $clr-text-quad, capitalize, var(--font-montserrat), $lh-60);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-33;
+            margin-block-end: rem(24px);
+        }
+    }
+
+    .bandDataSectionDescription{
+        @include font-style($fs-16, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-28);
+        
+    }
+
+    .bandDataSectionContDataList{
+        display: flex;
+        flex-direction: column;
+        gap: rem(32px);
+    }
+
+    .bandDataSectionContDataItem{
+        border-radius: rem(24px);
+        border: 1px solid transparent;
+        padding: rem(40px);
+        display: flex;
+        flex-direction: column;
+        gap: rem(24px);
+
+        @include mq-below($sm){
+            padding: rem(24px) rem(20px);
+            gap: rem(16px);
+        }
+
+        &.gradientCardWrapper{
+            background: #003B7F;
+            background: linear-gradient(180deg,rgba(0, 59, 127, 1) 0%, rgba(0, 159, 223, 1) 53%);
+            border: none;
+        }
+
+        &.cardWrapper{
+            background-color: $clr-white;
+            border-color: #68AEFF;
+            padding-inline-end: rem(240px);
+
+            @include mq-below($sm){
+                padding-inline-end: rem(20px);
+            }
+        }
+    }
+
+    .gradientCardWrapperDescription{
+        text-align: center;
+        @include font-style($fs-20, $font-bold, $clr-white, initial, var(--font-montserrat), $lh-28);       
+    }
+
+    .bandDataSectionDescription{
+        @include font-style($fs-16, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-28);     
+        
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+
+        &.bandDataSectionDescriptionBold{
+            @include font-style($fs-20, $font-bold, $clr-primary, initial, var(--font-montserrat), $lh-36);
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-24;
+            }
+        }
+    }
+
+    .gradientCardGrid{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: rem(20px);
+
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+            gap: rem(8px);
+        }
+    }
+
+    .gradientCard{
+        background-color: $clr-white;
+        border-radius: rem(24px);
+        padding: rem(32px) rem(24px);
+        display: flex;
+        flex-direction: column;
+        gap: rem(16px);
+        height: 100%;
+    }
+
+    .gradientCardCount{
+        @include font-style($fs-48, $font-bold, transparent, initial, var(--font-montserrat), $lh-51);
+        background-clip: text;
+        background: -webkit-linear-gradient(180deg, rgba(0, 59, 127, 1) 0%, rgba(0, 159, 223, 1)  100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .gradientCardTitle{
+        @include font-style($fs-20, $font-bold, #011965, initial, var(--font-montserrat), $lh-24);
+        margin-block-end: rem(8px);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .gradientCardDescription{
+        @include font-style($fs-18, $font-medium, $clr-text-quad, initial, var(--font-montserrat), $lh-24);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-22;
+        }
+    }
+
+
+    
+
+
+
+
+}

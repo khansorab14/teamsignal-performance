@@ -1,0 +1,540 @@
+ 
+
+.resultBanner{
+    background: url('/images/bg/login-bg.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: rem(156px) 0 rem(77px) 0;
+
+    @include mq-below($sm){
+        padding: rem(80px) 0 rem(40px) 0;
+    }
+
+    .resultHead{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: rem(32px);
+        @include mq-below($sm){
+            flex-direction: column;
+            gap: rem(40px);
+            align-items: flex-start;
+        }
+    }
+    .resultdetails{
+        margin-bottom: rem(33px);
+        @include mq-below($sm){
+            margin-bottom: rem(17px);
+        }
+    }
+    .resultPreTitle{
+        @include font-style($fs-14, $font-bold, $clr-white , capitalize, var(--font-montserrat), $lh-28);
+        width: max-content;
+        background: #FFFFFF3B;
+        padding: 0 rem(12px);
+        margin-bottom: rem(12px);
+        border-radius: rem(100px);
+        @include mq-below($sm){
+            @include font-style($fs-12, $font-bold, $clr-white , capitalize, var(--font-montserrat), $lh-24);
+        }
+    }
+    .resultScore{
+        @include font-style($fs-14, $font-bold, $clr-text-dark, capitalize, var(--font-montserrat), $lh-28);
+        width: max-content;
+        background: #FDE97E;
+        border-radius: rem(100px);
+        padding: 0 rem(12px);
+        position: absolute;
+        top: 0;
+        right: 0;
+        @include mq-below($sm){
+            top: rem(-35px);
+            right: initial;
+            left: rem(90px);
+        }
+    }
+    .resultTitle{
+        @include font-style($fs-40, $font-bold, $clr-white , capitalize, var(--font-montserrat), $lh-51);
+        margin-bottom: rem(4px);
+        @include mq-below($sm){
+            @include font-style($fs-24, $font-bold, $clr-white , capitalize, var(--font-montserrat), $lh-40);
+        }
+    }
+    .dateWrap{
+        display: flex;
+        @include mq-below($sm){
+            flex-direction: column;
+        }
+    }
+    .resultDate{
+        @include font-style($fs-18, $font-normal, $clr-white , capitalize, var(--font-montserrat), $lh-28);
+        @include color-opacity(#FFFFFF, 80%);
+        padding-right: rem(10px);
+        border-right: 1px solid #ffffffcc;
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-normal, $clr-white , capitalize, var(--font-montserrat), $lh-24);
+            padding: 0;
+            border-right: 0;
+        }
+        &:last-child{
+            padding-right: 0;
+            padding-left: rem(10px);
+            border-right: 0;
+            @include mq-below($sm){
+                padding: 0;
+            }
+        }
+    }
+    .btnDownload{
+        display: flex;
+        align-items: center;
+        gap: rem(4px);
+
+    }
+    .stageCardTitle{
+        @include font-style($fs-40, $font-normal, $clr-black, capitalize, var(--font-montserrat), rem(60px));
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            font-size: $fs-20;
+            line-height: $lh-26;
+            margin-block-end: rem(4px);
+        }
+
+        .stageCardTitleBold{
+            @include font-style(rem(78px), $font-bold, $clr-black, uppercase, var(--font-montserrat), rem(80px));
+            display: block;
+
+            @include mq-below($sm){
+                font-size: $fs-36;
+                line-height: $lh-45;
+            }
+        }
+    }
+    .stageCard{
+        border-radius: rem(32px);
+        padding: rem(40px);
+        overflow: hidden;
+        position: relative;
+
+        @include mq-below($sm){
+            padding: rem(32px) rem(20px);
+        }
+
+        &:before{
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: rem(177px);
+            z-index: 1;
+            background: linear-gradient(270deg, rgba(244, 244, 244, 0) 0%, #F4F4F4 100%);
+
+            @include mq-below($sm){
+                width: rem(20px);
+            }
+        }
+    }
+    .stageCardPretitle{
+        @include font-style($fs-14, $font-semi-bold, #767676, uppercase, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            @include font-style($fs-12, $font-semi-bold, #767676, uppercase, var(--font-montserrat), $lh-26);
+        }
+    }
+
+    .stageCardSubTitle{
+        @include font-style($fs-18, $font-normal, #404040, initial, var(--font-montserrat), $lh-28);
+        display: inline-block;
+        margin-bottom: rem(40px);
+        @include mq-below($sm){
+            width: 100%;
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+    .boldText{
+        @include font-style($fs-18, $font-bold, #404040, uppercase, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-bold, #404040, uppercase, var(--font-montserrat), $lh-26);
+        }
+    }
+    .stageCardWrap{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: rem(24px);
+        
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+        }
+    }
+    .maturityCardTitle{
+        @include font-style($fs-20, $font-extra-bold, $clr-text-dark, capitalize, var(--font-montserrat), $lh-24);
+        display: flex;
+        align-items: center;
+        gap: rem(20px);
+        margin-bottom: rem(20px);
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-extra-bold, $clr-text-dark, capitalize, var(--font-montserrat), $lh-20);
+            gap: rem(10px);
+            margin-bottom: rem(10px);
+        }
+    }
+    .maturityCardItem{
+        @include font-style($fs-20, $font-normal, $clr-text-dark, initial, var(--font-montserrat), $lh-28);
+        padding-left: rem(23px);
+        margin-bottom: rem(14px);
+        position: relative;
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-normal, $clr-text-dark, initial, var(--font-montserrat), $lh-24);
+            padding-left: rem(13px);
+            margin-bottom: rem(8px);
+        }
+        &::before{
+            content: "";
+            width: rem(7px);
+            height: rem(7px);
+            display: block;
+            position: absolute;
+            top: rem(10px);
+            left: rem(5px);
+            border-radius: 50%;
+            background: #003B7F;
+            @include mq-below($sm){
+                left: 0;
+            }
+        }
+        &:last-child{
+            margin-bottom: 0;
+        }
+    }
+    .scoreCardWrap{
+        display: flex;
+        justify-content: space-between;
+        gap: rem(24px);
+        align-items: center;
+        @include mq-below($sm){
+            flex-direction: column;
+            gap: rem(24spx);
+        }
+    }
+    .resultWhyTitle{
+        @include font-style($fs-22, $font-bold, #0F172B, capitalize, var(--font-montserrat), $lh-28);
+        margin-bottom: rem(20px);
+        @include mq-below($sm){
+            @include font-style($fs-18, $font-bold, #0F172B, capitalize, var(--font-montserrat), $lh-24);
+            margin-bottom: rem(15px);
+        }
+    }
+    .scoreCard{
+        width: rem(499px);
+        height: 100%;
+        background: #F4F4F4;
+        border: 1px solid #D9D9D9;
+        padding: rem(20px) rem(24px) rem(38px) rem(24px);
+        border-radius: rem(12px);
+        position: relative;
+        @include mq-below($sm){
+            padding: rem(15px) rem(20px);
+            width: 100%;
+        }
+        &.errorScore{
+            background: #FEF2F2;
+            border: 1px solid #FEE2E2;
+            padding: rem(20px) rem(16px) rem(20px) rem(44px);
+            @include mq-below($sm){
+                padding: rem(15px) rem(12px) rem(15px) rem(30px);
+            }
+        }
+    }
+    .scoreTitle{
+        @include font-style($fs-18, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-24);
+        margin-bottom: rem(16px);
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-22);
+            margin-bottom: rem(12px);
+        }
+    }
+    .score{
+        width: max-content;
+        @include font-style($fs-14, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-28);
+        background: #FDE97E;
+        padding: 0 rem(12px);
+        border-radius: rem(100px);
+        position: absolute;
+        top: rem(20px);
+        right: rem(24px);
+        @include mq-below($sm){
+            @include font-style($fs-12, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-26);
+            padding: 0 rem(8px);
+            border-radius: rem(60px);
+            position: absolute;
+            top: rem(10px);
+            right: rem(12px);
+        }
+    }
+    .scoreBoldTitle{
+        @include font-style($fs-18, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-26);
+        }
+    }
+    .scoreDesc{
+        @include font-style($fs-16, $font-medium, #314158, initial, var(--font-montserrat), $lh-20);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-medium, #314158, initial, var(--font-montserrat), $lh-18);
+        }
+    }
+    .errorTitle{
+        @include font-style($fs-18, $font-bold, #EF4444, initial, var(--font-montserrat), $lh-20);
+        margin-bottom: rem(8px);
+        @include mq-below($sm){
+            @include font-style($fs-16, $font-bold, #EF4444, initial, var(--font-montserrat), $lh-18);
+            margin-bottom: rem(6px);
+        }
+    }
+    .errorDesc{
+        @include font-style($fs-16, $font-normal, #475569, initial, var(--font-montserrat), $lh-24);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-normal, #475569, initial, var(--font-montserrat), $lh-22);
+        }
+    }
+    .iconClose{
+        position: absolute;
+        top: rem(20px);
+        left: rem(16px);
+        @include mq-below($sm){
+            top: rem(13px);
+            left: rem(6px);
+        }
+    }
+        .stageCardQuote{
+            @include font-style($fs-16, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-24);
+            @include mq-below($sm){
+                @include font-style($fs-14, $font-normal, $clr-black, initial, var(--font-montserrat), $lh-22);
+            }
+        }
+    
+        .stageCardIndicatorsTitle{
+            @include font-style($fs-20, $font-extra-bold, $clr-black, capitalize, var(--font-montserrat), $lh-24);
+    
+            @include mq-below($sm){
+                font-size: $fs-18;
+                line-height: $lh-20;
+            }
+        }
+    
+        .stageCardIndicatorsDescription{
+            @include font-style($fs-16, $font-normal, #0a0a0a, capitalize, var(--font-montserrat), $lh-24);
+    
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+            }
+        }
+    
+    
+        .stageItem{
+            padding: rem(100px) 0;
+            @include mq-below($sm){
+                padding: rem(60px) 0;
+            }
+        }
+    
+        .stageCardCount{
+            @include font-style(rem(231px), $font-semi-bold, transparent);
+            line-height: rem(180px);
+            background: -webkit-linear-gradient(147.58deg, #FFF171 15.38%, #FEB40F 124.99%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: absolute;
+            left: rem(-160px);
+            top: rem(40px);
+            text-align: right;
+            width: rem(365px);
+            z-index: 0;
+    
+            @include mq-below($sm){
+                font-size: $fs-100;
+                line-height: rem(75px);
+                width: rem(135px);
+                top: rem(70px);
+                left: rem(-40px);
+            }
+        }
+    
+        .stageCard{
+            border-radius: rem(32px);
+            padding: rem(40px);
+            overflow: hidden;
+            position: relative;
+            background: #F4F4F4;
+            @include mq-below($sm){
+                padding: rem(60px) rem(20px) rem(32px);
+                border-radius: rem(16px);
+            }
+    
+            &:before{
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: rem(40px);
+                z-index: 1;
+    
+                @include mq-below($sm){
+                    width: rem(20px);
+                }
+            }
+            &.stage0{
+                .stageCardCount{
+                    background: linear-gradient(135deg,rgba(255, 241, 113, 1) 0%, rgba(254, 180, 15, 1) 100%);
+                    background-clip: text;
+                }
+                .stageCardIndicatorsIcon{
+                    background-color: #fec124;
+                }  
+                .resultScore{
+                    background-color: #fec124;
+                }
+                .stageCardQuoteWrap{
+                    background-color: #FFF5CB;
+                }
+            }
+            &.stage1{
+                .stageCardCount{
+                    background: linear-gradient(135deg,rgba(255, 229, 0, 1) 0%, rgba(252, 110, 1, 1) 100%);
+                    background-clip: text;
+                }
+                
+                .stageCardIndicatorsIcon{
+                    background-color: #fc8900;
+                }
+                
+                .resultScore{
+                    background-color: #fc8900;
+                }
+                .stageCardQuoteWrap{
+                    @include background-opacity(#DA9B0C, 0.12);
+                }
+            }
+            &.stage2{
+                .stageCardCount{
+                    background: linear-gradient(135deg,rgba(252, 140, 1, 1) 0%, rgba(232, 0, 12, 1) 100%);
+                    background-clip: text;
+                }
+
+                .stageCardIndicatorsIcon{
+                    background-color: #ee260a;
+                }
+
+                .resultScore{
+                    background-color: #ee260a;
+                }
+                .stageCardQuoteWrap{
+                    @include background-opacity(#F35C33, 0.12);
+                }
+            }
+            &.stage3{
+                .stageCardCount{
+                    background: linear-gradient(135deg,rgba(255, 43, 54, 1) 0%, rgba(113, 0, 6, 1) 100%);  
+                    background-clip: text;
+                }
+                
+                .stageCardIndicatorsIcon{
+                    background-color: #9c0d15;
+                }
+
+                .resultScore{
+                    background-color: #9c0d15;
+                }
+
+                .stageCardQuoteWrap{
+                    @include background-opacity(#FF7379, 0.12);
+                }
+            }
+        }
+    
+        .stageCardHeadWrap{
+            padding-inline-start: rem(177px);
+            margin-block-end: rem(40px);
+            position: relative;
+            @include mq-below($sm){
+                padding-inline-start: rem(90px);
+                margin-block-end: rem(18px);
+            }
+        }
+    
+        .stageCardContentWrap{
+            border-radius: rem(20px);
+            overflow: hidden;
+    
+        }
+    
+        .stageCardIndicatorsContentWrap{
+            padding: rem(32px) rem(40px);
+            background-color: $clr-white;
+    
+            @include mq-below($sm){
+                padding: rem(20px) rem(40px);
+            }
+        }
+    
+        .stageCardIndicatorsList{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: rem(44px);
+            justify-content: center;
+    
+            @include mq-below($sm){
+                grid-template-columns: 1fr;
+                gap: rem(18px);
+            }
+        }
+    
+        .stageCardIndicatorsListItem{
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: rem(12px);
+            background: #F4F4F4;
+            position: relative;
+        }
+    
+        .stageCardQuoteWrap{
+            padding: rem(24px) rem(40px);
+        }
+
+    //Progress
+    .progressWrap{
+        margin-bottom: rem(10px);
+        @include mq-below($sm){
+        margin-bottom: rem(6px) 0;
+        }
+    }
+    .progressBar {
+        width: 100%;
+        height: rem(6px);
+        background-color: #F8FAFC;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+
+        .progressIndicator {
+            display: block;
+            height: 100%;
+            background: linear-gradient(270deg, rgba(230, 128, 0, 0.8) -19.41%, rgba(0, 159, 223, 0.8) 24.21%, rgba(0, 59, 127, 0.8) 74.12%);
+            transition: width 0.4s ease-in-out; 
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+    } 
+
+}

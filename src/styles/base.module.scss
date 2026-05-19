@@ -1,0 +1,18 @@
+@import "config/mixin";
+// @import "config/variables";
+@import "elements/reset";
+@import "elements/normalize";
+@import "elements/elements";
+
+// /* common */
+@import "common/common";
+
+// /* base */
+@import "base/base-setup";
+
+// @use "config/mixin" as *;
+// @use "elements/reset" as *;
+// @use "elements/normalize" as *;
+// @use "elements/elements" as *;
+// @use "common/common" as *;
+// @use "base/base-setup" as *;

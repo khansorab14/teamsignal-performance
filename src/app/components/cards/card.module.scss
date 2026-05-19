@@ -1,0 +1,302 @@
+ 
+
+.bsCard {
+  width: 100%;
+  height: 100%;
+  color: $clr-text-dark;
+  background: $clr-white;
+  backdrop-filter: blur(20px);
+  border-radius: rem(24px);
+  padding: rem(40px) rem(48px);
+  position: relative;
+  // overflow: hidden;
+  @include mq-below($sm) {
+    padding: rem(20px) rem(24px);
+    border-radius: rem(20px);
+  }
+
+  &.typOnboarding {
+    padding: rem(40px) rem(48px);
+    max-width: rem(1000px);
+    margin: 0 auto;
+    @include mq-below($md2) {
+      max-width: initial;
+      width: 100%;
+      padding: rem(30px) rem(20px);
+    }
+  }
+
+  &.fixedWidth980 {
+    width: rem(980px);
+  }
+
+  &.contentLeft {
+    .cardWrap {
+      text-align: left;
+      min-height: rem(450px);
+    }
+  }
+  &.programCard {
+    background: #fbf8f8;
+    box-shadow:
+      0px 20px 24.6px rgba(118, 118, 118, 0.1),
+      inset 5px 4px 22.5px rgba(0, 0, 0, 0.07);
+    border-radius: rem(24px);
+    padding: rem(60px);
+    @include mq-below($sm) {
+      padding: rem(32px) rem(16px);
+      border-radius: rem(16px);
+    }
+    .cardWrap {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: rem(48px);
+      justify-content: space-between;
+      text-align: left;
+      @include mq-below($sm) {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  .cardWrap {
+    height: 100%;
+    margin: 0 auto;
+    text-align: center;
+
+    .imageWrap {
+      width: rem(140px);
+      height: rem(123px);
+      margin: 0 auto;
+      @include mq-below($sm) {
+        width: auto;
+        height: rem(100px);
+      }
+
+      img {
+        @include mq-below($sm) {
+          object-fit: contain;
+        }
+      }
+    }
+    .cardTitle {
+      @include font-style(
+        rem(28px),
+        $font-bold,
+        $clr-black,
+        initial,
+        var(--font-montserrat),
+        $lh-28
+      );
+      margin: rem(24px) 0 rem(16px) 0;
+
+      @include mq-below($sm) {
+        font-size: $fs-20;
+        line-height: $lh-28;
+        margin: rem(16px) 0 rem(8px) 0;
+      }
+
+      &.noMarginTop {
+        margin-block-start: 0;
+      }
+    }
+    .cardDesc {
+      @include font-style(
+        $fs-20,
+        $font-normal,
+        $clr-black,
+        initial,
+        var(--font-montserrat),
+        rem(30px)
+      );
+      @include color-opacity($clr-black, 80);
+
+      @include mq-below($sm) {
+        font-size: $fs-12;
+        line-height: $lh-20;
+      }
+    }
+    .loginActionBtn {
+      @include mq-below($sm) {
+        @include font-style(
+          $fs-14,
+          $font-semi-bold,
+          $clr-text-white,
+          initial,
+          var(--font-montserrat),
+          rem(22px)
+        );
+        padding: rem(10px) rem(50px);
+      }
+    }
+    .cardDescBold {
+      @include font-style(
+        $fs-20,
+        $font-bold,
+        $clr-black,
+        initial,
+        var(--font-montserrat),
+        rem(30px)
+      );
+    }
+    .close {
+      position: absolute;
+      top: rem(20px);
+      right: rem(20px);
+      @include mq-below($sm) {
+        top: rem(10px);
+        right: rem(10px);
+      }
+    }
+
+    .typAssessment {
+      width: rem(408px);
+      height: 100%;
+      @include mq-below($sm) {
+        width: 100%;
+        height: auto;
+      }
+    }
+    &.cardList {
+      .cardTitle {
+        @include font-style(
+          rem(28px),
+          $font-bold,
+          $clr-black,
+          initial,
+          var(--font-montserrat),
+          $lh-28
+        );
+        margin-bottom: rem(40px);
+        @include mq-below($sm) {
+          @include font-style(
+            rem(20px),
+            $font-bold,
+            $clr-black,
+            initial,
+            var(--font-montserrat),
+            $lh-20
+          );
+          margin-bottom: rem(20px);
+        }
+      }
+      .secCont {
+        display: flex;
+        gap: rem(52px);
+        justify-content: space-between;
+        @include mq-below($sm) {
+          flex-direction: column;
+          gap: rem(30px);
+        }
+        .imageWrap {
+          width: rem(408px);
+          height: 100%;
+          margin: 0;
+          @include mq-below($sm) {
+            width: 100%;
+            margin-bottom: rem(40px);
+            order: 1;
+          }
+        }
+        .cardList {
+          max-width: rem(522px);
+          width: 100%;
+          text-align: left;
+          @include mq-below($sm) {
+            max-width: initial;
+            order: 2;
+          }
+        }
+        .cardItems {
+          padding-left: rem(24px);
+          position: relative;
+          margin-bottom: rem(16px);
+          @include mq-below($sm) {
+            margin-bottom: rem(12px);
+            padding-left: rem(12px);
+          }
+          &:last-child {
+            margin-bottom: 0;
+          }
+          &::before {
+            content: "";
+            width: rem(8px);
+            height: rem(8px);
+            background: $clr-black;
+            border-radius: 50%;
+            display: block;
+            position: absolute;
+            left: 0;
+            top: rem(9px);
+          }
+        }
+        .itemTitle {
+          @include font-style(
+            $fs-16,
+            $font-bold,
+            #333333,
+            initial,
+            var(--font-montserrat),
+            $lh-24
+          );
+          margin-bottom: rem(2px);
+          @include mq-below($sm) {
+            @include font-style(
+              $fs-16,
+              $font-bold,
+              #333333,
+              initial,
+              var(--font-montserrat),
+              $lh-24
+            );
+          }
+        }
+        .itemDesc {
+          @include font-style(
+            $fs-14,
+            $font-normal,
+            #5e5b5b,
+            initial,
+            var(--font-montserrat),
+            $lh-20
+          );
+          @include mq-below($sm) {
+            @include font-style(
+              $fs-12,
+              $font-normal,
+              #5e5b5b,
+              initial,
+              var(--font-montserrat),
+              $lh-18
+            );
+          }
+        }
+      }
+    }
+  }
+  &.cardBoxShadow {
+    box-shadow: 0px 4px 14.4px 0px #0000001f;
+  }
+  .cardFlex {
+    display: flex;
+    gap: rem(97.53px);
+    @include mq-below($sm) {
+      flex-direction: column;
+      gap: rem(50px);
+    }
+  }
+  .cardAlignLeft {
+    text-align: left;
+  }
+  &.typModal {
+    .imageWrap {
+      width: rem(348px);
+      height: rem(240px);
+      @include mq-below($sm) {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+}

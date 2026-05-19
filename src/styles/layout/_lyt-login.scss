@@ -1,0 +1,50 @@
+.lyt-login{
+    min-height: 100vh;
+    height: 100%;
+    display: grid;
+    place-content: center;
+    // background: url('/images/bg/login-bg.png') no-repeat;
+    // background-size: cover;
+    // background-position: center;
+    // background-attachment: fixed;
+    background: linear-gradient(110deg,rgba(1, 59, 127, 1) 40%, rgba(1, 100, 168, 1) 70%, rgba(2, 146, 212, 1) 85%, rgba(114, 144, 113, 1) 100%);
+    position: relative;
+    @include mq-below($sm){
+        padding-block-start: rem(100px);
+        height: unset;
+        display: flex;
+        padding-block-end: rem(20px);
+        justify-content: flex-end;
+        align-items: flex-end;
+        background: linear-gradient(110deg,rgba(1, 59, 127, 1) 40%, rgba(1, 100, 168, 1) 70%, rgba(2, 146, 212, 1) 100%);
+        min-height: 100dvh;
+    }
+    
+    .logoWrapOnboarding{
+        width: rem(245px);
+        display: block;
+        margin: 0 auto;
+        margin-top: rem(40px);
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        left: 50%;
+    }
+    &.onboarding{
+        display: block;
+    }
+    &.lyt-result{
+        background: $clr-white;
+        display: block;
+        @include mq-below($sm){
+            padding: 0;
+        }
+    }
+
+    &.typ-assessment{
+        @include mq-below($sm){
+            padding-block-start: rem(30px);
+        }
+    }
+    
+}

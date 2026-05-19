@@ -1,0 +1,76 @@
+ 
+
+.modContentTile{
+    padding: rem(20px);
+    border-radius: rem(12px);
+    background-color: #EFF6FF;
+    display: flex;
+    // align-items: flex-start;
+    align-items: center;
+    gap: rem(12px);
+    min-height: rem(96px);
+    height: 100%;
+
+    @include mq-below($sm){
+        padding: rem(12px) rem(20px);
+        min-height: initial;
+    }
+
+    .contentTileWrap{
+        flex-grow: 1;
+        width: calc(100% - rem(42px));
+        position: relative;
+        padding-inline-start: rem(28px);
+
+        .icon{
+            position: absolute;
+            left: 0;    
+        }
+    }
+
+    .icon{
+        width: rem(20px);
+        height: rem(28px);
+        background-color: #1678FF;
+
+        @include mq-below($sm){
+            width: rem(15px);
+            height: rem(20px);
+        }
+    }
+
+    .contentTileTitle{
+        @include font-style($fs-20, $font-semi-bold, $clr-text-quad, initial, var(--font-montserrat), $lh-28);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .contentTileDescription{
+        margin-block-start: rem(6px);
+        @include font-style($fs-16, $font-normal, $clr-text-quad, initial, var(--font-montserrat), $lh-24);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-22;
+        }
+    }
+
+    &.withDescription{
+        background-color: $clr-bg-light-8;
+
+        .icon{
+            background-color: #1262D9;
+        }
+
+        .contentTileTitle{
+            font-weight: $font-bold;
+        }
+    }
+
+
+
+
+}

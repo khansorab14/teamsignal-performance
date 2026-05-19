@@ -1,0 +1,99 @@
+ 
+
+.modStabilizeTeam{
+    border-radius: rem(24px);
+    background-color: $clr-bg-banner;
+    padding: rem(32px);
+    display: grid;
+    grid-template-columns: 1.9fr 1.1fr;
+    align-items: flex-end;
+    gap: rem(32px);
+    justify-content: space-between;
+
+    @include mq-below($sm){
+        display: flex;
+        flex-direction: column;
+        gap: rem(24px);
+        padding: rem(24px);
+        align-items: flex-start;
+    }
+
+    .modStabilizeTeamTitle{
+        @include font-style($fs-20, $font-bold, $clr-white, initial, var(--font-montserrat), $lh-28);
+        margin-block-end: rem(8px);
+
+        
+    }
+
+    .modStabilizeTeamDescription{
+        @include font-style($fs-16, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-24);
+
+        @include mq-below($sm){
+            font-size: $fs-14;   
+        }
+    }
+
+    .modStabilizeTeamActionWrap{
+        text-align: right;
+    }
+}
+
+.bsPricingModal{
+    // width: 90vw;
+    // height: 90vh;
+    width: 100vw;
+    height: 100vh;
+    border-radius: rem(12px);
+    // background: linear-gradient(128deg,rgba(1, 59, 127, 1) 0%, rgba(1, 100, 168, 1) 29%, rgba(2, 146, 212, 1) 89%, rgba(114, 144, 113, 1) 100%);
+    background: linear-gradient(110deg,rgba(1, 59, 127, 1) 40%, rgba(1, 100, 168, 1) 70%, rgba(2, 146, 212, 1) 85%, rgba(114, 144, 113, 1) 100%);
+    padding: rem(60px) rem(140px);
+    overflow-y: auto;
+    @include scrollbars(rem(8px), $clr-primary, transparent);
+    scroll-behavior: smooth;
+
+    @include mq-below($sm){
+        border-radius: 0;
+        padding: rem(60px) 0;
+        height: 100dvh;
+    }
+
+    .prcingModalCloseButton{
+        position: absolute;
+        top: rem(32px);
+        right: rem(32px);
+
+        @include mq-below($sm){
+            top: rem(16px);
+            right: rem(16px);
+        }
+    }
+
+    .pricingModalTitleWrap{
+        text-align: center;
+        margin-block-end: rem(60px);
+    }
+
+    .pricingModalTitle{
+        @include font-style($fs-32, $font-bold, $clr-white, capitalize, var(--font-montserrat), $lh-48);
+        margin-block-end: rem(12px);
+
+        @include mq-below($sm){
+            font-size: $fs-20;
+            line-height: $lh-33;
+        }
+    }
+
+    .pricingModalDescription{
+        @include font-style($fs-14, $font-normal, #d8d8d8, initial, var(--font-montserrat), $lh-28);  
+        
+        @include mq-below($sm){
+            line-height: $lh-24;
+        }
+    }
+
+    .pricingModalPackageGrid{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: rem(24px);
+    }
+}

@@ -1,0 +1,58 @@
+ 
+
+.bsProgramCircle{
+    .contentWrap{
+        max-width: rem(530px);
+    }
+    .imageWrap{
+        width: rem(568px);
+        @include mq-below($sm){
+            width: 100%;
+        }
+        img{
+            object-fit: contain;
+        }
+    }
+
+    .actWrap{
+        margin-block-start: rem(40px);
+        @include mq-below($sm){
+            text-align: center;
+            margin-block-start: rem(28px);
+        }
+    }
+
+    .headingLg{
+        font-size: $fs-60;
+        line-height: $lh-69;
+
+        @include mq-below($sm){
+            font-size: $fs-28;
+            line-height: $lh-33;
+        }
+    }
+
+    .desc{
+        @include font-style($fs-16, $font-normal, $clr-body-text-1, initial, var(--font-montserrat), $lh-33);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+    }
+
+    .descWrap{
+        display: flex;
+        flex-direction: column;
+        gap: rem(16px);
+
+        @include mq-below($sm){
+            gap: rem(12px);
+            margin-block-end: rem(28px);
+        }
+    }
+
+    .heading{
+        margin-block-end: rem(24px);
+    }
+}   

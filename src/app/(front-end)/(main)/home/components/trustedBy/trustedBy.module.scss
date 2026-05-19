@@ -1,0 +1,72 @@
+:global {
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes marqueeReverse {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+.lytLogoList {
+  display: flex;
+  flex-direction: column;
+  gap: rem(60px);
+  overflow: hidden;
+  $animationDuration: 40s;
+
+  @include mq-below($sm) {
+    $animationDuration: 40s;
+    gap: rem(16px);
+  }
+
+  .logoWrap {
+    display: flex;
+    gap: rem(32px);
+    align-items: center;
+    flex: 0 0 auto;
+  }
+  .logoItem {
+    width: rem(110px);
+
+    @include mq-below($sm) {
+      width: rem(130px);
+    }
+  }
+
+  .logoListTickerContainer {
+    // overflow-x: hidden;
+    display: flex;
+    overflow: visible;
+
+    &.logoListTickerContainer1 {
+      display: flex;
+      gap: 1rem;
+      flex: 0 0 auto;
+      margin-right: 1rem;
+      min-width: 100%;
+      align-items: center;
+      animation: marquee $animationDuration linear infinite;
+    }
+
+    &.logoListTickerContainer2 {
+      display: flex;
+      gap: 1rem;
+      flex: 0 0 auto;
+      margin-right: 1rem;
+      min-width: 100%;
+      align-items: center;
+      animation: marqueeReverse $animationDuration linear infinite;
+    }
+  }
+}

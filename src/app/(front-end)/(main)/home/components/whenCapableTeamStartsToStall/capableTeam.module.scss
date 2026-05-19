@@ -1,0 +1,17 @@
+ 
+
+.bsCapableTeam{
+
+    .capableTeamCardWrap{
+        margin-block: rem(32px);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: rem(8px);
+
+        @include mq-below($sm){
+            grid-template-columns: repeat(1, 1fr);
+            margin-block: 0;
+        }
+    }
+
+}

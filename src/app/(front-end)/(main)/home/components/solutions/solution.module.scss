@@ -1,0 +1,31 @@
+ 
+
+.habitListWrap{
+    
+
+    .habitListWrapGrid{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: rem(12px);
+
+        @include mq-below($sm){
+            grid-template-columns: repeat(1, 1fr);
+            gap: rem(8px);
+        }
+    }
+
+    .habitListWrapGridItem{
+        height: 100%;
+        min-height: rem(280px);
+
+         @include mq-below($sm){
+            min-height: rem(158px);
+         }
+    }
+
+    .habitListFooterText{
+        text-align: center;
+        margin-block-start: rem(24px);
+        @include font-style($fs-18, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-26);
+    }
+}

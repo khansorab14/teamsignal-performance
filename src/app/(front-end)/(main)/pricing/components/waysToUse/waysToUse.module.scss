@@ -1,0 +1,7 @@
+ 
+
+.bsWaysToUse{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: rem(32px);
+}

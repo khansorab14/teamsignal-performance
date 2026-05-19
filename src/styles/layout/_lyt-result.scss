@@ -1,0 +1,21 @@
+.lyt-result{
+   background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(171, 210, 255, 1) 100%);
+
+   &--typ-band-result{
+      padding-block-start: rem(150px);
+      padding-block-end: rem(165px);
+
+       @include mq-below($sm){
+         padding-block-start: rem(70px);
+         padding-block-end: rem(250px);
+       }
+
+      .cm-container{
+         // padding-inline: rem(80px);
+
+         @include mq-below($sm){
+            padding-inline: rem(20px);
+         }
+      }
+   }
+}

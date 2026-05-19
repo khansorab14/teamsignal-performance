@@ -1,0 +1,219 @@
+ 
+
+    .bsLeadersReceive{
+        .leadersReceiveTitle{
+            @include font-style($fs-30, $font-bold, $clr-primary, initial, var(--font-montserrat), $lh-36);
+            text-align: center;
+            margin-bottom: rem(32px);
+            @include mq-below($sm){
+                @include font-style($fs-22, $font-bold, $clr-primary, initial, var(--font-montserrat), $lh-28);
+                margin-bottom: rem(20px);
+
+            }
+        }
+
+        .leadersReceiveList{
+            display: flex;
+            flex-direction: column;
+            gap: rem(24px);
+
+            @include mq-below($sm){
+                display: block;
+            }
+        }
+
+        .leadersReceiveCardSwiper{
+            margin: 0 rem(-20px);
+            padding: rem(30px) rem(20px);
+            padding-block-end: rem(40px);
+
+             :global(.swiper-pagination){
+                :global(.swiper-pagination-bullet){
+                    width: rem(6px);
+                    height: rem(6px);
+                    background-color: $clr-bg-light-7;
+                    opacity: 0.5;
+                    transition: all 0.3s ease;
+                    border-radius: rem(6px);
+                }
+
+                :global(.swiper-pagination-bullet.swiper-pagination-bullet-active){
+                    width: rem(23px);
+                    opacity: 1;
+                }
+            }
+        }
+
+        .leadersReceiveItems{
+            display: flex;
+            gap: rem(28px);
+            background: $clr-white;
+            box-shadow: 0.67px 7.4px 41.9px -1.35px #00000014;
+            border-radius: rem(20px);
+            padding: rem(32px);
+            margin-bottom: rem(16px);
+            &:last-child{
+                margin-bottom: 0;
+            }
+
+            @include mq-below($sm){
+                flex-direction: column;
+                padding: rem(24px) rem(16px);
+                gap: rem(12px);
+                height: rem(440px);
+            }
+
+            @include mq-below($xxxs){
+                height: rem(490px);
+            }
+        }
+
+        .leadersReceiveHeadWrap{
+            display: flex;
+            align-items: center;
+            gap: rem(12px);
+        }
+
+        .bgImage{
+            background: $clr-white;
+            width: rem(120px);
+            height: rem(120px);
+            box-shadow: 0px 2.4px 24.9px 0px #CAEEFF87;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            @include mq-below($sm){
+                width: rem(74px);
+                height: rem(74px);
+                padding: rem(10px);
+            }
+        }
+        .imageWrap{
+            width: rem(80px);
+            height: rem(80px);
+
+            @include mq-below($sm){
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .dataWrap{
+            max-width: rem(920px);
+        }
+        .itemTitle{
+            @include font-style($fs-20, $font-bold, $clr-black-2, initial, var(--font-montserrat), 122%);
+            max-width: rem(200px);
+            display: flex;
+            margin-bottom: rem(8px);
+
+            @include mq-below($sm){
+                margin-bottom: 0;
+                font-size: $fs-16;
+                line-height: $lh-16;
+                padding-inline-end: rem(40px);
+                display: flex;
+                align-items: center;
+                gap: rem(10px);
+            }
+        }
+        .stepNum{
+            @include font-style($fs-54, $font-semi-bold, $clr-primary, initial, var(--font-montserrat), $lh-52);
+            margin-right: rem(12px);
+
+            @include mq-below($sm){
+                font-size: $fs-36;
+                line-height: $lh-40;
+                margin-right: 0;
+            }
+        }
+        .itemDesc{
+            @include font-style($fs-16, $font-normal, $clr-text-banner, initial, var(--font-montserrat), $lh-28);
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+                color: $clr-body-text-2;
+            }
+        }
+        .boldItemSubTitle{
+            @include font-style($fs-16, $font-medium, $clr-black, initial, var(--font-montserrat), $lh-28);
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+                color: $clr-body-text-2;
+                font-weight: $font-normal;
+            }
+        }
+
+        .breadcrumbWrap{
+            @include mq-below($sm){
+                margin-block: rem(10px); 
+                display: inline-flex;
+                flex-wrap: wrap;
+            }
+        }
+        
+        .breadcrumbItem{
+            @include font-style($fs-16, $font-bold, $clr-black, initial, var(--font-montserrat), $lh-28);
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+            }
+        }
+        .separator{
+            padding: 0 rem(10px);
+        }
+        .titleImageWrap{
+            background: #F5F5F5;
+            margin-top: rem(54px);
+            border-radius: rem(24px);
+            padding: rem(28px) rem(24px) rem(68px);
+
+            @include mq-below($sm){
+                padding: rem(24px) rem(16px);
+            }
+        }
+        .titleImageWrapTitle{
+            @include font-style($fs-24, $font-bold, $clr-primary, initial, var(--font-montserrat), $lh-36);
+            text-align: center;
+            margin-bottom: rem(24px);
+        }
+        .imageList{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            @include mq-below($sm){
+                display: flex;
+                flex-direction: column;
+                gap: rem(24px);
+            }
+        }
+        .imageWrapBelow{
+            width: rem(554px);
+            height: rem(414px);
+            @include mq-below($sm){
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .imageTitle{
+            @include font-style($fs-16, $font-bold, $clr-primary, initial, var(--font-montserrat));
+            text-align: center;
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-22;
+            }
+        }
+        .loginActionWrap{
+            text-align: center;
+            margin-top: rem(60px);
+        }
+        .belowDesc{
+            @include font-style($fs-18, $font-normal, $clr-text-banner, initial, var(--font-montserrat), $lh-24);
+            margin-top: rem(16px);
+        }
+    }

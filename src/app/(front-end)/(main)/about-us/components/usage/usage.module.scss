@@ -1,0 +1,13 @@
+.usageBottomText {
+  @include font-style(
+    $fs-20,
+    $font-semi-bold,
+    $clr-text-primary,
+    initial,
+    var(--font-montserrat),
+    $lh-33
+  );
+  margin-block-start: rem(40px);
+  padding-inline: rem(130px);
+  text-align: center;
+}

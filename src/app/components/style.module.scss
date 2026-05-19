@@ -1,0 +1,1283 @@
+ 
+
+.bsBtn {
+  border-radius: rem(8px);
+  @include font-style(
+    $fs-18,
+    $font-semi-bold,
+    $clr-white,
+    capitalize,
+    var(--font-montserrat),
+    $lh-30
+  );
+  display: inline-block;
+
+  @include mq-below($sm) {
+    font-size: $fs-14;
+    line-height: $lh-30;
+  }
+
+  :global(.cm-loader) {
+    display: none;
+  }
+
+  &.btnPrimary {
+    padding: rem(12px) rem(40px);
+    background: #f7a92e;
+    background: linear-gradient(90deg,rgba(247, 169, 46, 1) 0%, rgba(230, 128, 0, 1) 45%);
+    @include transition(all, 0.3s, ease);
+    text-align: center;
+
+    @include mq-below($sm) {
+      padding: rem(5px) rem(8px);
+      // width: 100%;
+    }
+
+    &:hover {
+      background: linear-gradient(
+        0deg,
+        rgba(247, 169, 46, 1) 100%,
+        rgba(230, 128, 0, 1) 0%
+      );
+    }
+  }
+
+  &.btnSecondary {
+    padding: rem(12px) rem(24px);
+    @include background-opacity($clr-white, 0.12);
+    border: 1px solid $clr-white;
+    font-size: $fs-16;
+    @include transition(all, 0.3s, ease);
+
+    @include mq-below($sm) {
+      padding: rem(5px) rem(24px);
+    }
+
+    &:hover {
+      @include background-opacity($clr-white, 0);
+    }
+
+    &.btnInverse {
+      border-color: $clr-primary;
+      color: $clr-primary;
+
+      &:hover {
+        @include background-opacity($clr-primary, 0.12);
+      }
+    }
+  }
+  &.btnForm {
+    @include font-style(
+      $fs-18,
+      $font-semi-bold,
+      $clr-text-white,
+      capitalize,
+      var(--font-montserrat),
+      rem(30px)
+    );
+    background: linear-gradient(90deg, #f7a92e 0%, #e68000 55.88%);
+    padding: rem(9px) rem(40px);
+    margin-top: rem(2px);
+    cursor: pointer;
+  }
+
+  &.btnTertiary {
+    padding: rem(8px) rem(40px);
+    background: linear-gradient(90deg, #e68001 0%, #f6a62b 100%);
+    position: relative;
+    $border-width: 1px;
+    display: inline-block;
+    height: rem(54px);
+    // color:  $clr-secondary;
+    @include transition(all, 0.3s, ease);
+
+    @include mq-below($sm) {
+      padding: rem(5px) rem(8px);
+      height: auto;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: $border-width;
+      right: $border-width;
+      top: $border-width;
+      bottom: $border-width;
+      border-radius: rem(8px);
+      background: $clr-white;
+      z-index: 0;
+      @include transition(all, 0.3s, ease);
+    }
+
+    .bsBtnCanvas {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: rem(4px);
+    }
+
+    .btnText {
+      @include font-style(
+        $fs-18,
+        $font-semi-bold,
+        $clr-text-tertiary,
+        capitalize,
+        var(--font-montserrat),
+        $lh-30
+      );
+      @include transition(all, 0.3s, ease);
+
+      @include mq-below($sm) {
+        font-size: $fs-14;
+        line-height: $lh-30;
+        width: 100%;
+      }
+    }
+
+    .btnIcon {
+      background: $clr-secondary;
+    }
+
+    &:hover {
+      &:before {
+        background: transparent;
+      }
+
+      .btnText {
+        color: $clr-text-white;
+      }
+
+      .btnIcon {
+        background: $clr-white;
+      }
+    }
+  }
+  &.btnLogin {
+    padding: rem(12px) rem(68.5px);
+    margin-top: rem(48px);
+
+    @include mq-below($sm) {
+      margin-block-start: rem(24px);
+      width: 100%;
+      padding: rem(12px) rem(20px);
+    }
+  }
+  &:disabled {
+    opacity: 0.5;
+    background: #c1c1c1;
+    color: $clr-text-white;
+    cursor: not-allowed;
+    .iconRight {
+      @include background-opacity($clr-white, 1);
+    }
+
+    &:hover {
+      background: #c1c1c1;
+      color: $clr-text-white;
+    }
+  }
+  &.btnLink {
+    @include font-style(
+      $fs-16,
+      $font-semi-bold,
+      #ffb33f,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+    &:hover {
+      text-decoration: underline;
+    }
+    &:disabled {
+      opacity: 0.5;
+      background: none;
+      cursor: not-allowed;
+      &:hover {
+        color: #ffb33f;
+        background: none;
+      }
+    }
+  }
+  &.btnDownload {
+    @include font-style(
+      $fs-16,
+      $font-semi-bold,
+      $clr-white,
+      capitalize,
+      var(--font-montserrat),
+      $lh-30
+    );
+    border: 1px solid #ffffff;
+    background: #ffffff1f;
+    padding: rem(7px) rem(32px);
+    &:hover {
+      box-shadow: rgba(0, 0, 0, 0.15) rem(1.95px) rem(1.95px) rem(2.6px);
+    }
+  }
+  &.btnLoader {
+    // position: relative;
+    display: flex;
+    align-items: center;
+    gap: rem(10px);
+    justify-content: center;
+    // margin: 0 auto;
+
+    :global(.cm-loader) {
+      // position: absolute;
+      // top: 50%;
+      // transform: translateY(-50%);
+      // right: rem(10px);
+      display: inline-flex;
+    }
+  }
+}
+
+.bsSection {
+  padding: rem(100px) 0;
+
+  @include mq-below($sm) {
+    padding: rem(60px) 0;
+  }
+
+  .secHead {
+    margin-block-end: rem(48px);
+    text-align: center;
+    @include mq-below($sm) {
+      padding-inline: rem(20px);
+      margin-block-end: rem(32px);
+    }
+  }
+
+  .secTitle {
+    @include font-style(
+      $fs-48,
+      $font-normal,
+      $clr-text-dark,
+      initial,
+      var(--font-montserrat),
+      $lh-60
+    );
+    margin-block-end: rem(16px);
+
+    @include mq-below($sm) {
+      font-size: $fs-28;
+      line-height: $lh-33;
+    }
+
+    &.textPrimary {
+      color: $clr-text-quad;
+    }
+
+    :global(.cm-bold) {
+      @include mq-below($sm) {
+        display: block;
+      }
+    }
+  }
+
+  .secSecondaryTitle {
+    @include font-style(
+      $fs-32,
+      $font-bold,
+      $clr-text-quad,
+      initial,
+      var(--font-montserrat),
+      $lh-45
+    );
+    text-align: center;
+    margin-block-end: rem(32px);
+    padding-inline:rem(100px);
+
+    @include mq-below($sm) {
+      font-size: $fs-20;
+      line-height: $lh-33;
+      margin-block-end: rem(12px);
+      padding-inline:rem(20px);
+    }
+
+    @include mq-below($xxxs){
+      line-height: $lh-26;
+    }
+  }
+
+  .secSubTitle {
+    @include font-style(
+      $fs-18,
+      $font-normal,
+      $clr-text-banner,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+    // max-width: rem(980px);
+    max-width: rem(860px);
+    margin: 0 auto;
+    margin-block-start: rem(16px);
+    line-height: rem(28px);
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+    }
+
+    &.textPrimary {
+      color: $clr-text-quad;
+    }
+  }
+
+  .secDescpList {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16px);
+    justify-content: center;
+  }
+
+  .secDescpListItem {
+    text-align: center;
+
+    .secSubTitle {
+      margin-block-start: 0;
+    }
+  }
+
+  .secFooterText {
+    @include font-style(
+      $fs-16,
+      $font-medium,
+      #374151,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+    @include mq-below($sm) {
+      font-size: $fs-12;
+    }
+
+    .textLink {
+      color: #2563eb;
+    }
+  }
+
+  .secFooterAction {
+    margin-block-start: rem(48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+
+    @include mq-below($sm) {
+      margin-block-start: rem(32px);
+    }
+  }
+
+  .secContMultipleSectionWrap {
+    display: flex;
+    flex-direction: column;
+    gap: rem(68px);
+    @include mq-below($sm) {
+      gap: rem(54px);
+    }
+  }
+
+  &.sectionLightBg {
+    background-color: $clr-bg-light;
+  }
+
+  &.sectionBgGradient {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(171, 210, 255, 1) 100%
+    );
+  }
+
+  &.sectionPrimaryThemeTitle {
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-quad;
+    }
+  }
+
+  &.typDarkGradientBg {
+    // background: linear-gradient(128deg,rgba(1, 59, 127, 1) 0%, rgba(1, 100, 168, 1) 29%, rgba(2, 146, 212, 1) 89%, rgba(114, 144, 113, 1) 100%);
+    background: linear-gradient(
+      110deg,
+      rgba(1, 59, 127, 1) 40%,
+      rgba(1, 100, 168, 1) 70%,
+      rgba(2, 146, 212, 1) 85%,
+      rgba(114, 144, 113, 1) 100%
+    );
+  }
+
+  &.bsSectionVariantBlue {
+    background: url("/images/bg/leadership-bg.webp") no-repeat 0 0 transparent;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/bird.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      position: absolute;
+    }
+
+    &:before {
+      width: rem(352px);
+      height: rem(273px);
+      top: rem(20px);
+      left: 20%;
+
+      @include mq-below($sm) {
+        width: rem(164px);
+        height: rem(121px);
+        top: rem(20px);
+        left: auto;
+        right: 0;
+      }
+    }
+
+    &:after {
+      width: rem(654px);
+      height: rem(508px);
+      bottom: rem(-50px);
+      left: rem(-50px);
+
+      @include mq-below($sm) {
+        width: rem(194px);
+        height: rem(151px);
+        bottom: 0;
+        left: 0;
+      }
+    }
+
+    .secTitle,
+    .secSubTitle,
+    .secSecondaryTitle {
+      color: $clr-text-white;
+    }
+
+    .secSubTitle {
+      // opacity: 0.8;
+      color: $clr-body-text-8;
+    }
+
+    .secCont,
+    .secHead {
+      position: relative;
+      z-index: 2;
+    }
+
+    &.solutionSection {
+      &:before {
+        top: rem(20px);
+        right: rem(20px);
+        left: auto;
+      }
+
+      // &:after{}
+    }
+  }
+
+  &.assessmentSection,
+  &.aboutModelSection {
+    background: url("/images/bg/assessment-bg.png") no-repeat 0 0 transparent;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+
+    @include mq-below($sm) {
+      background: linear-gradient(
+        128deg,
+        rgba(1, 59, 127, 1) 0%,
+        rgba(1, 100, 168, 1) 29%,
+        rgba(2, 146, 212, 1) 89%,
+        rgba(114, 144, 113, 1) 100%
+      );
+    }
+
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-white;
+    }
+
+    .secCont,
+    .secHead {
+      position: relative;
+      z-index: 2;
+    }
+
+    .sectionBird {
+      position: absolute;
+      background-image: url("/bird-white.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+
+      &.sectionBird1 {
+        width: rem(269px);
+        height: rem(210px);
+        right: rem(-30px);
+        top: 0;
+      }
+      &.sectionBird2 {
+        width: rem(131px);
+        height: rem(102px);
+        right: 9%;
+        top: 20%;
+      }
+      &.sectionBird3 {
+        width: rem(77px);
+        height: rem(60px);
+        right: rem(-30px);
+        top: 33%;
+        right: 15%;
+      }
+    }
+  }
+
+  &.aboutSection {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(171, 210, 255, 1) 100%
+    );
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: rem(32px);
+    padding-inline: rem(135px);
+    padding-block-start: rem(200px);
+
+    @include mq-below($sm) {
+      padding: rem(60px) rem(20px);
+      grid-template-columns: 1fr;
+    }
+
+    .secTitle {
+      text-transform: initial;
+      color: $clr-text-quad;
+
+      @include mq-below($sm) {
+        text-align: center;
+      }
+
+      :global(.cm-text-lg) {
+        font-size: rem(78px);
+        line-height: 1;
+
+        @include mq-below($sm) {
+          font-size: $fs-32;
+        }
+      }
+
+      :global(.cm-bold) {
+        @include mq-below($sm) {
+          display: block;
+        }
+      }
+    }
+
+    .secSubTitle {
+      @include font-style(
+        $fs-16,
+        $font-normal,
+        $clr-text-quad,
+        initial,
+        var(--font-montserrat),
+        $lh-30
+      );
+
+      @include mq-below($sm) {
+        text-align: center;
+        font-size: $fs-14;
+        line-height: rem(24px);
+      }
+    }
+
+    .secHead {
+      text-align: left;
+
+      @include mq-below($sm) {
+        padding: 0;
+        margin-block-end: 0;
+      }
+    }
+  }
+
+  &.secureSection {
+    $bg-color: #f1f8ff;
+    background-color: $bg-color;
+
+    .sectionCanvas {
+      padding-inline: rem(20px);
+      padding-block-end: rem(40px);
+      padding-block-start: rem(20px);
+      border-radius: rem(24px);
+      background: linear-gradient(
+        90deg,
+        rgba(32, 109, 224, 1) 0%,
+        rgba(32, 109, 224, 0) 28%,
+        rgba(32, 109, 224, 0) 71%,
+        rgba(32, 109, 224, 1) 100%
+      );
+      position: relative;
+      $border-width: 1px;
+
+      @include mq-below($sm) {
+        padding-block-end: rem(60px);
+      }
+
+      &:before {
+        content: "";
+        position: absolute;
+        left: $border-width;
+        right: $border-width;
+        top: $border-width;
+        bottom: $border-width;
+        background-color: $bg-color;
+        border-radius: rem(24px);
+        z-index: 0;
+      }
+
+      .secHead,
+      .secCont {
+        position: relative;
+        z-index: 1;
+      }
+
+      .secFooterAction {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        text-align: center;
+        bottom: rem(-10px);
+
+        @include mq-below($sm) {
+          bottom: rem(10px);
+        }
+      }
+
+      .secHead {
+        @include mq-below($sm) {
+          padding: 0;
+        }
+      }
+    }
+  }
+
+  &.impactSection {
+    background: url("/images/bg/assessment-bg.png") no-repeat 0 0 transparent;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+
+    @include mq-below($sm) {
+      background: linear-gradient(
+        128deg,
+        rgba(1, 59, 127, 1) 0%,
+        rgba(1, 100, 168, 1) 29%,
+        rgba(2, 146, 212, 1) 89%,
+        rgba(114, 144, 113, 1) 100%
+      );
+    }
+
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-white;
+    }
+
+    .secCont,
+    .secHead {
+      position: relative;
+      z-index: 2;
+    }
+
+    .sectionBird {
+      position: absolute;
+      background-image: url("/bird-white.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+
+      &.sectionBird1 {
+        width: rem(269px);
+        height: rem(210px);
+        transform: rotate(28deg);
+        right: -3%;
+        top: 0;
+      }
+      &.sectionBird2 {
+        width: rem(131px);
+        height: rem(102px);
+        transform: rotate(28deg);
+        right: 14%;
+        top: 29%;
+      }
+    }
+  }
+
+  &.testimonialSection {
+    position: relative;
+
+    .secHead,
+    .secCont {
+      position: relative;
+      z-index: 1;
+    }
+    .secHead {
+      margin-block-end: rem(60px);
+
+      @include mq-below($sm) {
+        margin-block-end: rem(40px);
+      }
+    }
+    .secSubTitle {
+      color: $clr-text-banner;
+    }
+  }
+
+  &.beatSection {
+    background: $clr-white;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(140, 193, 255, 1) 100%
+    );
+    position: relative;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/bird.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      position: absolute;
+    }
+
+    &:before {
+      width: rem(253px);
+      height: rem(196px);
+      top: rem(20px);
+      right: rem(10px);
+    }
+
+    &:after {
+      width: rem(114px);
+      height: rem(89px);
+      top: rem(296px);
+      left: rem(52px);
+      transform: rotate(-70deg);
+    }
+
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-quad;
+    }
+
+    .secHead,
+    .secCont {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &.roiSection {
+    background-color: #e8f3ff;
+  }
+
+  &.habitUsageSection {
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background: url("/v.svg") no-repeat 0 0 transparent;
+      background-size: cover;
+      z-index: 0;
+    }
+
+    .secCont,
+    .secHead {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &.sectionBanner {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 249, 255, 1) 0%,
+      rgba(140, 193, 255, 1) 100%
+    );
+    position: relative;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/star.svg");
+      background-position: 0 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    &:before {
+      width: rem(145px);
+      height: rem(149px);
+      position: absolute;
+      top: rem(60px);
+      left: rem(200px);
+
+      @include mq-below($sm) {
+        top: 0;
+        left: 0;
+      }
+    }
+
+    &:after {
+      width: rem(100px);
+      height: rem(103px);
+      position: absolute;
+      bottom: rem(100px);
+      right: rem(350px);
+      transform: rotate(60deg) scale(0.8);
+      opacity: 0.7;
+
+      @include mq-below($sm) {
+        bottom: 0;
+        right: 0;
+      }
+    }
+
+    .secHead {
+      position: relative;
+      z-index: 1;
+    }
+
+    .secTitle,
+    .secSubTitle {
+      color: $clr-primary;
+    }
+
+    .secSubTitle {
+      font-size: $fs-24;
+      line-height: $lh-45;
+      max-width: rem(1000px);
+      margin-block-start: rem(40px);
+
+      @include mq-below($sm) {
+        font-size: $fs-16;
+        line-height: $lh-24;
+        max-width: initial;
+        width: 100%;
+      }
+    }
+
+    .secActionWrap {
+      display: flex;
+      justify-content: center;
+      margin-block-start: rem(40px);
+    }
+  }
+
+  &.typFaq {
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      content: "";
+      width: rem(294.86px);
+      height: rem(268.9px);
+      background-image: url("/bird.svg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      position: absolute;
+      top: rem(155px);
+      right: rem(100px);
+      z-index: -1;
+      transform: rotate(-6deg);
+      @include mq-below($sm) {
+        width: rem(100px);
+        height: rem(90px);
+        top: rem(200px);
+        right: rem(10px);
+      }
+      @include mq-below($xs) {
+        top: rem(250px);
+        right: rem(10px);
+      }
+    }
+
+    .cmContainer {
+      overflow: hidden;
+    }
+    .secHead {
+      margin-block-end: rem(60px);
+      @include mq-below($sm) {
+        padding-inline: 0;
+      }
+    }
+    .secTitle {
+      @include font-style(
+        $fs-48,
+        $font-normal,
+        $clr-text-dark,
+        capitalize,
+        var(--font-ephesis),
+        $lh-60
+      );
+      @include mq-below($sm) {
+        font-size: $fs-30;
+      }
+    }
+    .secSubTitle {
+      @include font-style($fs-18, $font-normal, $clr-text-banner);
+      text-align: center;
+
+      @include mq-below($sm) {
+        font-size: $fs-16;
+        line-height: $lh-24;
+      }
+    }
+  }
+
+  &.typConnect {
+    background: url("/images/bg/connect-bg.png") no-repeat;
+    background-size: cover;
+    padding: rem(120px) 0;
+    @include mq-below($sm) {
+      padding: rem(60px) 0;
+    }
+    .cmContainer {
+      display: flex;
+      gap: rem(60px);
+      // justify-content: space-between;
+      @include mq-below($sm) {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    .secTitle {
+      color: $clr-text-white;
+      margin-bottom: rem(72px);
+      width: 100%;
+      @include mq-below($sm) {
+        margin-bottom: rem(36px);
+      }
+    }
+    .secHead {
+      text-align: left;
+      margin-block-end: 0;
+      width: 100%;
+      @include mq-below($sm) {
+        padding-inline: 0;
+      }
+    }
+    .secCont {
+      width: rem(550px);
+      height: 100%;
+      color: $clr-text-white;
+      background: #ffffff38;
+      backdrop-filter: blur(20px);
+      padding: rem(56px) rem(40px);
+      border-radius: rem(24px);
+      @include mq-below($sm) {
+        padding: rem(25px) rem(20px);
+        width: 100%;
+      }
+    }
+  }
+
+  &.maturitySection {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 1) 65%,
+      rgba(140, 193, 255, 1) 100%
+    );
+  }
+
+  &.stageDetailsSection {
+    padding: 0;
+  }
+
+  &.makingSection {
+    background: url("/images/bg/making-team-signal-bg.png") no-repeat 0 0
+      transparent;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    max-height: rem(520px);
+
+    @include mq-below($sm) {
+      max-height: initial;
+    }
+
+    @include mq-below($sm) {
+      background: linear-gradient(
+        128deg,
+        rgba(1, 59, 127, 1) 0%,
+        rgba(1, 100, 168, 1) 29%,
+        rgba(2, 146, 212, 1) 89%,
+        rgba(114, 144, 113, 1) 100%
+      );
+    }
+
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-white;
+    }
+
+    .secHead {
+      margin-block-end: 0;
+    }
+  }
+
+  &.typBgGradientWhiteToBlue {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(171, 210, 255, 1) 100%
+    );
+  }
+  &.typProgramCircle {
+    color: $clr-text-quad;
+    .secTitle {
+      color: $clr-text-quad;
+    }
+    .secSubTitle {
+      color: $clr-body-text-1;
+    }
+  }
+  &.WhatBringToLeader {
+    background: #e4f2ff;
+    .secSubTitle {
+      color: #6a6a6a;
+    }
+  }
+  &.typLeadershipWork {
+    padding: rem(82px) 0 rem(100px);
+    .CursiveTitle {
+      @include font-style(
+        rem(80px),
+        $font-normal,
+        linear-gradient(275.55deg, #ffbe58 0.23%, #e68000 77.25%),
+        capitalize,
+        var(--font-ephesis),
+        $lh-50
+      );
+      padding-right: rem(10px);
+    }
+  }
+  &.typPricing {
+    // background: linear-gradient(286.39deg, #E68000 -26.99%, #009FDF 12.84%, #003B7F 58.42%);
+    background: linear-gradient(
+      110deg,
+      rgba(1, 59, 127, 1) 40%,
+      rgba(1, 100, 168, 1) 70%,
+      rgba(2, 146, 212, 1) 85%,
+      rgba(114, 144, 113, 1) 100%
+    );
+    color: $clr-text-white;
+    position: relative;
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/bird-white.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      position: absolute;
+      transform: rotate(25deg);
+    }
+
+    &:before {
+      width: rem(131px);
+      height: rem(102px);
+      top: 15%;
+      right: 11%;
+
+      @include mq-below($sm) {
+        width: rem(115px);
+        height: rem(90px);
+        top: 2%;
+        right: -8%;
+      }
+    }
+
+    &:after {
+      width: rem(270px);
+      height: rem(210px);
+      top: 2%;
+      right: 0;
+
+      @include mq-below($sm) {
+        width: rem(56px);
+        height: rem(43px);
+        top: 12%;
+        right: 9%;
+      }
+    }
+    .secHead {
+      margin-block-end: rem(60px);
+
+      @include mq-below($sm) {
+        margin-block-end: rem(48px);
+      }
+    }
+    .secTitle {
+      color: $clr-text-white;
+    }
+    .secSubTitle {
+      // max-width: rem(1280px);
+      color: $clr-body-text-8;
+    }
+  }
+  &.typSignalMeasures {
+    background: url("/images/bg/leadership-bg.webp") no-repeat 0 0 transparent;
+    // background: linear-gradient(128deg,rgba(1, 59, 127, 1) 0%, rgba(1, 100, 168, 1) 29%, rgba(2, 146, 212, 1) 89%, rgba(114, 144, 113, 1) 100%);
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/bird.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      position: absolute;
+      z-index: 0;
+    }
+
+    &:before {
+      width: rem(256px);
+      height: rem(199px);
+      top: 23%;
+      right: 5%;
+    }
+
+    &:after {
+      width: rem(654px);
+      height: rem(508px);
+      bottom: rem(146px);
+      left: rem(-146px);
+    }
+    .secTitle,
+    .secSubTitle {
+      color: $clr-text-white;
+    }
+  }
+
+  &.typLeaderExperiences {
+    .secSubTitle {
+      color: $clr-text-banner;
+    }
+  }
+  &.typUseSteps {
+    background: url("/images/bg/assessment-bg.png") no-repeat 0 0 transparent;
+    background-size: cover;
+    // background: linear-gradient(128deg,rgba(1, 59, 127, 1) 0%, rgba(1, 100, 168, 1) 29%, rgba(2, 146, 212, 1) 89%, rgba(114, 144, 113, 1) 100%);
+    position: relative;
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      content: "";
+      background-image: url("/bird-white.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      position: absolute;
+      transform: rotate(25deg);
+    }
+
+    &:before {
+      width: rem(131px);
+      height: rem(102px);
+      top: 13%;
+      right: 11%;
+    }
+
+    &:after {
+      width: rem(270px);
+      height: rem(210px);
+      top: -1%;
+      right: 0;
+    }
+    .secTitle {
+      color: $clr-text-white;
+    }
+    .secSubTitle {
+      color: $clr-body-text-8;
+    }
+  }
+  &.typExecutionProblem {
+    background:
+      linear-gradient(180deg, #f4f9ff 0%, #8cc1ff 134.48%),
+      linear-gradient(180deg, #ffffff 0%, #ffe2be 134.48%);
+    color: $clr-text-quad;
+    position: relative;
+
+    .secTitle {
+      text-align: center;
+      color: $clr-text-quad;
+    }
+    .secSubTitle {
+      text-align: center;
+      color: $clr-text-quad;
+      text-transform: initial;
+    }
+  }
+
+  &.typExecutionProblem {
+    background:
+      linear-gradient(180deg, #f4f9ff 0%, #8cc1ff 134.48%),
+      linear-gradient(180deg, #ffffff 0%, #ffe2be 134.48%);
+    color: $clr-text-quad;
+    position: relative;
+
+    .secTitle {
+      text-align: center;
+      color: $clr-text-quad;
+    }
+    .secSubTitle {
+      text-align: center;
+      color: $clr-text-quad;
+      text-transform: initial;
+    }
+  }
+
+  &.bsSectionExecutionBreakdownSection {
+    &:before {
+      right: 11%;
+      left: auto;
+      transform: rotate(10deg);
+    }
+  }
+
+  &.bsSectionExecutionImprovesSection {
+    &:before {
+      left: auto;
+      right: 0;
+    }
+  }
+}
+
+.formLoaderWrap {
+  min-height: rem(350px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  position: static;
+}

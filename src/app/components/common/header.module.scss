@@ -1,0 +1,233 @@
+ 
+
+.bsHeader {
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $clr-primary;
+  // background: linear-gradient(180deg, $clr-primary 0%, rgba(1, 59, 127, 0.3) 100%);
+  background: linear-gradient(180deg,rgba(1, 59, 127, 1) 0%, rgba(1, 59, 127, 0) 100%);
+  padding: rem(40px) rem(130px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  @include transition(all, 0.3s, ease);
+
+  @include mq-below($sm){
+    padding: rem(12px) rem(20px);
+    
+  }
+
+  &.headerSticky{
+    @include background-opacity($clr-primary, 0.85);
+    padding-block: rem(10px);
+    @include backdrop-blur(6px)
+  }
+
+  .navList {
+    display: flex;
+    align-items: center;
+    gap: rem(32px);
+
+    @include mq-below($sm){
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: rem(12px);
+
+    }
+  }
+
+  .navItem{
+    @include mq-below($sm){
+      width: 100%;
+      text-align: left;
+    }
+
+    &:last-child{
+      @include mq-below($sm){
+        // margin-block-start: rem(10px);
+      }
+
+      .navBtn{
+        font-size: $fs-16;
+        padding: rem(7px) rem(32px);
+        @include mq-below($sm){
+          display: inline-block;
+        }
+      }
+    }
+  }
+  .navItemDesktop{
+    display: block;
+    @include mq-below($sm){
+      display: none;
+    }
+  }
+  .navItemMobile{
+    display: none;
+    @include mq-below($sm){
+      display: block;
+    }
+  }
+  .navLink{
+    @include transition(all, 0.3s, ease);
+    @include font-style($fs-14, $font-medium, $clr-text-light, uppercase);
+    padding-block: rem(10px);
+    position: relative;
+    letter-spacing: 1.2px;
+
+    &:after{
+      content: '';
+      width: 0;
+      height: rem(2px);
+      border-radius: rem(1px);
+      background-color: $clr-white;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      @include transition(all, 0.3s, ease);
+
+      @include mq-below($sm){
+        left: 0;
+        transform: translateX(0);
+      }
+    }
+
+    @include mq-below($sm){
+      display: block;
+      padding: rem(12px) 0;
+    }
+
+    &:hover, &.activeLink{
+      font-weight: $font-bold;
+
+      &:after{
+        width: rem(24px);
+      }
+    }
+  }
+
+
+  .logo{
+    display: block;
+    cursor: pointer;
+    .logoImage{
+      width: auto;
+      height: rem(45px);
+
+      @include mq-below($sm){
+        height: rem(38px);
+      }
+    }
+
+    &.mobileMenuActive{
+      z-index: 15;
+    }
+  }
+
+  .mobileMenuBtn{
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: rem(10px);
+    @include transition(all, 0.3s, ease);
+
+    @include mq-below($sm){
+      display: block;
+    }
+
+    .menuBtnBar{
+      display: block;
+      width: rem(25px);
+      height: rem(3px);
+      background-color: $clr-white;
+      margin-block: rem(4px);
+      border-radius: rem(2px);
+      @include transition(all, 0.3s, ease);
+    }
+
+  }
+
+  .headerNav{
+
+    @include mq-below($sm){
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 10;
+      background: $clr-primary;
+      transform: translateX(150%);
+      padding: rem(100px) rem(20px) rem(20px) rem(20px);
+      transition: all 0.3s ease;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    &.active{
+      transform: translateX(0);
+    }
+
+    .menuClose{
+      @include mq-below($sm){
+        position: absolute;
+        right: rem(20px);
+        top: rem(20px);
+      }
+    }
+
+    
+  }
+
+  .mobileProfileNav{
+    padding-block-start: rem(20px);
+    position: relative;
+
+    &:before{
+      content:'';
+      height: rem(2px);
+      position: absolute;
+      background: #FFFFFF;
+      background: linear-gradient(90deg,rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0.5;
+    }
+
+    .navList{
+      .navItem{
+        &:last-child{
+          margin-block-start: 0;
+        }
+      }
+    }
+
+    .navLink{
+      display: flex;
+      align-items: center;
+      gap: rem(8px);
+    }
+  }
+
+  .menuClose{
+    display: none;
+
+    @include mq-below($sm){
+      display: block;
+    }
+
+  }
+
+  :global(.MuiIconButton-sizeMedium){
+    padding: 0 ;
+  }
+}

@@ -1,0 +1,43 @@
+ 
+
+.modTextDivider{
+    border-radius: rem(24px);
+    @include background-opacity($clr-white, 0.4);
+    border: 1px solid #68AEFF;
+    padding: rem(40px);
+    text-align: center;
+
+    @include mq-below($sm){
+        padding: rem(24px) rem(20px);
+    }
+
+    .textDividerText{
+        @include font-style($fs-24, $font-bold, $clr-primary, initial, var(--font-montserrat), $lh-40);
+        
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+
+        &.textSm{
+            font-size: $fs-20;
+            line-height: $lh-33;
+
+            @include mq-below($sm){
+                font-size: $fs-14;
+                line-height: $lh-24;
+            }
+        }
+    }
+
+    &.typInverse{
+        @include background-opacity($clr-primary, 1);
+        position: relative;
+        z-index: 2;
+
+        .textDividerText{
+            color: $clr-white;
+        }
+
+    }
+}

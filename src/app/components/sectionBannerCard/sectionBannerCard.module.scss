@@ -1,0 +1,81 @@
+ 
+
+.bsSectionBannerCard{
+    overflow: hidden;
+    border-radius: rem(40px);
+    background: url('/images/card-bg-dark.jpg') no-repeat 0 0 $clr-primary;
+    background-size: cover;
+    padding: rem(66px) rem(150px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(32px);
+    position: relative;
+
+    @include mq-below($sm){
+        padding: rem(58px) rem(20px);
+    }
+
+    &:before, &:after{
+        content:'';
+        background-image: url('/star.svg');
+        background-position: 0 0;
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0.1;
+    }
+
+    &:before{
+        width: rem(145px);
+        height: rem(149px);
+        position: absolute;
+        top: rem(60px);
+        left: rem(200px);
+
+        @include mq-below($sm){
+            top: 0;
+            left: 0;
+        }
+    }
+
+    &:after{
+        width: rem(100px);
+        height: rem(103px);
+        position: absolute;
+        bottom: rem(60px);
+        right: rem(120px);
+        transform: rotate(60deg) scale(0.8);
+
+        @include mq-below($sm){
+            bottom: 0;
+            right: 0;
+        }
+    }
+
+    .bsSectionBannerCardTitle{
+        @include font-style($fs-48, $font-normal, $clr-white, capitalize, var(--font-montserrat), $lh-60);
+
+        @include mq-below($sm){
+            font-size: $fs-32;
+            line-height: $lh-40;
+        }
+    }
+
+    .bsSectionBannerCardDescription{
+        @include font-style($fs-18, $font-normal, $clr-white, initial, var(--font-montserrat), $lh-24);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-24;
+        }
+    }
+
+    .bsSectionBannerCardDescriptionWrap{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: rem(24px);
+    }
+
+}

@@ -1,0 +1,119 @@
+ 
+
+.bsSnakBar {
+  position: fixed;
+  bottom: rem(20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(150%);
+  padding: rem(16px) rem(24px);
+  border-radius: rem(8px);
+  color: $clr-white;
+  z-index: 100;
+  transition: all 0.3s ease-in-out;
+  max-width: rem(450px);
+  background-color: $clr-white;
+  display: flex;
+  align-items: flex-start;
+  gap: rem(20px);
+  border: 1px solid $clr-black;
+
+  @include mq-below($sm) {
+    width: 90%;
+    min-height: rem(60px);
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: rem(8px);
+    background-color: $clr-white;
+    z-index: 0;
+  }
+
+  &.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .snackBarMessage {
+    @include font-style(
+      $fs-16,
+      $font-medium,
+      $clr-white,
+      initial,
+      var(--font-montserrat),
+      $lh-24
+    );
+  }
+
+  .snackBarActionButton,
+  .snackBarMessage {
+    position: relative;
+    z-index: 1;
+  }
+
+  .snackBarActionButton {
+    @include mq-below($sm) {
+      position: absolute;
+      right: rem(5px);
+      top: rem(5px);
+    }
+  }
+
+  &.error {
+    border-color: $clr-error;
+
+    &:before {
+      @include background-opacity($clr-error, 0.3);
+    }
+
+    .snackBarMessage {
+      color: $clr-error;
+    }
+
+    .snackBarActionButton {
+      .icon {
+        background: $clr-error;
+      }
+    }
+  }
+
+  &.success {
+    border-color: $clr-success;
+
+    &:before {
+      @include background-opacity($clr-success, 0.3);
+    }
+
+    .snackBarMessage {
+      color: $clr-success;
+    }
+
+    .snackBarActionButton {
+      .icon {
+        background: $clr-success;
+      }
+    }
+  }
+
+  &.info {
+    border-color: $clr-text-quad;
+
+    &:before {
+      @include background-opacity($clr-text-quad, 0.3);
+    }
+
+    .snackBarMessage {
+      color: $clr-text-quad;
+    }
+
+    .snackBarActionButton {
+      .icon {
+        background: $clr-text-quad;
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+.bsHeroLead {
+  display: flex;
+  gap: rem(48px);
+  @include mq-below($sm) {
+    flex-direction: column;
+    gap: rem(24px);
+  }
+  .descWrap {
+    max-width: rem(633px);
+  }
+  .descText {
+    @include font-style(
+      $fs-18,
+      $font-normal,
+      $clr-body-text-1,
+      initial,
+      var(--font-montserrat),
+      $lh-28
+    );
+    margin-bottom: rem(20px);
+    &:last-child {
+      margin-bottom: 0;
+    }
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+      margin-bottom: rem(12px);
+    }
+  }
+  .quoteWrap {
+    margin: rem(20px) 0;
+    @include mq-below($sm) {
+      margin: rem(10px) 0;
+    }
+  }
+  .imageWrap {
+    width: rem(498px);
+    height: rem(540px);
+    border-top-left-radius: rem(92px);
+    overflow: hidden;
+    position: relative;
+    @include mq-below($sm) {
+      width: 100%;
+      height: rem(416px);
+    }
+
+    &:before {
+      content: "";
+      background: #015ca1;
+      background: linear-gradient(
+        180deg,
+        rgba(1, 92, 161, 0.08) 0%,
+        rgba(0, 37, 81, 1) 100%
+      );
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    .imageDataWrap {
+      z-index: 2;
+    }
+  }
+  .imageDataWrap {
+    position: absolute;
+    bottom: rem(40px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    .title {
+      @include font-style(
+        $fs-20,
+        $font-semi-bold,
+        $clr-body-text-5,
+        capitalize,
+        var(--font-montserrat),
+        $lh-28
+      );
+      max-width: rem(300px);
+      margin: 0 auto;
+    }
+    .desc {
+      @include font-style(
+        $fs-16,
+        $font-normal,
+        $clr-body-text-4,
+        capitalize,
+        var(--font-montserrat),
+        $lh-18
+      );
+      opacity: 0.7;
+      margin-top: rem(12px);
+    }
+  }
+}

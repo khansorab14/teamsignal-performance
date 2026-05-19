@@ -1,0 +1,22 @@
+ 
+
+.lytProfileActionWrap {
+  margin-block-start: rem(24px);
+}
+
+.lytProfileActionBtn {
+  width: 100%;
+  height: rem(48px);
+}
+
+.lytProfileCard {
+  @include mq-below($sm) {
+    height: rem(400px);
+  }
+}
+
+.lytProfileActionEditBtn {
+  @include mq-below($sm) {
+    background-color: $clr-white !important;
+  }
+}

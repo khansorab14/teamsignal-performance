@@ -1,0 +1,269 @@
+ 
+
+.bsQuestion{
+    display: flex;
+    flex-direction: column;
+    gap: rem(32px);
+
+    .questionHeader{
+        margin-block-end: rem(40px);
+        display: flex;
+        align-items: flex-start;
+        gap: rem(12px);
+    }
+
+    .questionCard{
+        border-radius: rem(24px);
+        background-color: $clr-white;
+        padding: rem(40px);
+
+        @include mq-below($sm){
+            padding: rem(20px);
+        }
+    }
+
+    .questionWrap{
+        display: flex;
+        flex-direction: column;
+        gap: rem(12px);
+    }
+
+    .questionNumber{
+        @include font-style($fs-24, $font-extra-bold, $clr-text-quad, initial, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            font-size: $fs-18;
+            line-height: $lh-24;
+        }
+    }
+
+    .questionTitle{
+        @include font-style($fs-24, $font-bold, #0F172B, initial, var(--font-montserrat), $lh-28);
+        @include mq-below($sm){
+            font-size: $fs-18;
+            line-height: $lh-24;
+        }
+    }
+
+    .questionDescrioption{
+        @include font-style($fs-18, $font-normal, #314158, initial, var(--font-montserrat), $lh-26);
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-20;
+        }
+    }
+
+    .questionAnswerOptions{
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: rem(8px);
+
+        @include mq-below($sm){
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    .optionLabel{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: rem(4px);
+        text-align: center;
+        position: relative;
+        padding: rem(12px);
+        border-radius: rem(8px);
+        border: 1px solid #000;
+
+        @include mq-below($sm){
+            justify-content: flex-start;
+            text-align: left;
+            align-items: center;
+            flex-direction: row;
+            gap: rem(20px);
+        }
+
+        &:before{
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 1;
+            border-width: rem(2px);
+            border-radius: rem(8px);
+            border-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .optionIcon{
+            width: rem(28px);
+            height: rem(28px);
+            background: url('/icons/radio-check.svg') no-repeat 0 0 $clr-white;
+            border-radius: 100%;
+            background-size: cover;
+            transition: all 0.3s ease;
+            opacity: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: rem(-20px);
+            z-index: 2;
+
+            @include mq-below($sm){
+                left: auto;
+                right: rem(10px);
+                transform: translate(0, -50%);
+                top: 50%;
+                bottom: auto;
+            }
+
+
+        }
+
+        .optionTitle{
+            @include font-style($fs-14, $font-normal, #314158, initial, var(--font-montserrat), $lh-18);
+        }
+    }
+
+    .optionNumber{
+        width: rem(26px);
+        height: rem(26px);
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include font-style($fs-12, $font-bold, #314158, initial, var(--font-montserrat), $lh-24);
+    }
+
+    
+
+    .option{
+        position: relative;
+
+        .optionInput{
+            padding: 0;
+            height: initial;
+            width: initial;
+            margin-bottom: 0;
+            display: none;
+            cursor: pointer;
+
+            &:checked{
+                + .optionLabel{
+                    .optionIcon{
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+
+        &.optionFirst{
+            .optionLabel{
+                border-color: #FA4343;
+                @include background-opacity(#F6D5D5, 0.3);
+            }
+
+            .optionNumber{
+                color: #C71A1A;
+                background-color: #F6D5D5;
+            }
+
+            .optionInput{
+                &:checked{
+                    + .optionLabel{
+                        &:before{
+                            border-color: #FA4343;
+                        }
+                    }
+                }
+            }
+        }
+        &.optionSecond{
+            .optionLabel{
+                border-color: #FB9B22;
+                @include background-opacity(#FFF7F4, 1);
+            }
+
+            .optionNumber{
+                color: #E68000;
+                background-color: #FFEBE2;
+            }
+
+            .optionInput{
+                &:checked{
+                    + .optionLabel{
+                        &:before{
+                            border-color: #FB9B22;
+                        }
+                    }
+                }
+            }
+        }
+        &.optionThird{
+            .optionLabel{
+                border-color: #FFC975;
+                @include background-opacity(#FFFBE9, 1);
+            }
+
+            .optionNumber{
+                color: #FAA41B;
+                background-color: #FFF1AA;
+            }
+
+            .optionInput{
+                &:checked{
+                    + .optionLabel{
+                        &:before{
+                            border-color: #FFC975;
+                        }
+                    }
+                }
+            }
+        }
+        &.optionFourth{
+            .optionLabel{
+                border-color: #55CA83;
+                @include background-opacity(#F8FFF6, 1);
+            }
+
+            .optionNumber{
+                color: #00943B;
+                background-color: #E4FFDE;
+            }
+
+            .optionInput{
+                &:checked{
+                    + .optionLabel{
+                        &:before{
+                            border-color: #55CA83;
+                        }
+                    }
+                }
+            }
+        }
+        &.optionFifth{
+            .optionLabel{
+                border-color: #4FAFF8;
+                @include background-opacity(#E9F4FF, 1);
+            }
+
+            .optionNumber{
+                color: $clr-text-active;
+                background-color: #C2E1FF;
+            }
+
+            .optionInput{
+                &:checked{
+                    + .optionLabel{
+                        &:before{
+                            border-color: #4FAFF8;
+                        }
+                    }
+                }
+            }
+        }
+        
+    }
+}

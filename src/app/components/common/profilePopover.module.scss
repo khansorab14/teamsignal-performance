@@ -1,0 +1,135 @@
+.popover {
+  :global(.MuiPopover-paper) {
+    width: rem(220px) !important;
+    top: rem(95px) !important;
+    padding: rem(12px);
+    border-radius: rem(16px);
+    overflow: visible;
+
+    @include mq-below($xs) {
+      top: rem(350px) !important;
+    }
+
+    &:before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0px 10px 20px 10px;
+      border-color: transparent transparent $clr-white transparent;
+      position: absolute;
+      top: rem(-10px);
+      left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+    }
+  }
+  // .popoverItems{
+  //     @include font-style($fs-16, $font-semi-bold, $clr-body-text-6, capitalize, var(--font-montserrat), 120%);
+  //     padding: rem(16px);
+  //     border-radius: rem(12px);
+  //     &:hover{
+  //         @include font-style($fs-16, $font-bold, $clr-popover-text, capitalize, var(--font-montserrat), 120%);
+  //         background: $clr-bg-light-6;
+  //         cursor: pointer;
+  //         .popoverLink,
+  //         .logoutBtn{
+  //             @include font-style($fs-16, $font-bold, $clr-popover-text, capitalize, var(--font-montserrat), 120%);
+  //         }
+  //     }
+
+  //     &.onlyHeading{
+  //         color: $clr-popover-text;
+  //         &:hover{
+  //             color: $clr-popover-text;
+  //             background: transparent;
+  //         }
+
+  //         .popoverLink{
+  //             color: $clr-popover-text;
+  //             font-weight: $font-bold;
+  //             display: inline-flex;
+  //         }
+  //     }
+  // }
+  .popoverItems {
+    border-radius: rem(12px);
+    overflow: hidden;
+
+    &:hover {
+      background: $clr-bg-light-6;
+
+      .popoverLink,
+      .logoutBtn {
+        @include font-style(
+          $fs-16,
+          $font-bold,
+          $clr-popover-text,
+          capitalize,
+          var(--font-montserrat),
+          120%
+        );
+      }
+    }
+
+    &.onlyHeading {
+      &:hover {
+        background: transparent;
+      }
+
+      .popoverLink {
+        color: $clr-popover-text;
+        font-weight: $font-bold;
+      }
+    }
+  }
+
+  .popoverLink,
+  .logoutBtn {
+    @include font-style(
+      $fs-16,
+      $font-semi-bold,
+      $clr-body-text-6,
+      capitalize,
+      var(--font-montserrat),
+      120%
+    );
+
+    width: 100%;
+    padding: rem(16px); // MOVE PADDING HERE
+    text-align: left;
+
+    display: flex;
+    align-items: center;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+  }
+  .popoverLink,
+  .logoutBtn {
+    @include font-style(
+      $fs-16,
+      $font-semi-bold,
+      $clr-body-text-6,
+      capitalize,
+      var(--font-montserrat),
+      120%
+    );
+    width: 100%;
+    text-align: left;
+  }
+
+  .popoverTitle {
+    margin-inline-start: rem(8px);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+.logoutBtn {
+  width: 100%;
+  text-align: left;
+}

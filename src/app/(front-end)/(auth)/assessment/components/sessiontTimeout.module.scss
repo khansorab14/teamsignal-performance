@@ -1,0 +1,12 @@
+.sessionTimeOut {
+  .imageWrap {
+    width: rem(380px);
+    height: rem(200px);
+    display: block;
+    margin: 0 auto;
+    @include mq-below($sm) {
+      width: 100%;
+      height: auto;
+    }
+  }
+}

@@ -1,0 +1,143 @@
+ 
+
+.leaderShowsItemGrid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(32px) rem(20px);
+
+    @include mq-below($sm){
+        grid-template-columns: 1fr;
+        gap: rem(8px);
+    }
+}
+
+.bsWorkingProcess{
+
+    .workingProcessListWrap{
+        display: flex;
+        gap: rem(24px);
+        justify-content: center;
+        position: relative;
+
+        @include mq-below($sm){
+            flex-direction: column;
+            align-items: center;
+            gap: rem(40px);
+        }
+
+        &:before{
+            content: '';
+            // border: 2px dashed #d5d5d5;
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='1' ry='1' stroke='%23D5D5D5FF' stroke-width='4' stroke-dasharray='6%2c 30' stroke-dashoffset='2' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 1px;
+            position: absolute;
+            // left: rem(20px);
+            // right: rem(20px);
+            width: auto;
+            height: 2px;
+            top: 20%;
+            left: 15%;
+            right: 15%;
+            z-index: 0;
+
+            @include mq-below($sm){
+                background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23D5D5D5FF' stroke-width='4' stroke-dasharray='6%2c 30' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+                left:rem(50px);
+                right: auto;
+                width: 2px;
+                height: rem(400px);
+                top: rem(80px);
+            }
+        }
+    }
+
+    .workingProcessListItem{
+        width: rem(277px);
+        @include mq-below($sm){
+            width: 100%;
+            position: relative;
+            z-index:2;
+        }
+    }
+
+    .workingProcessCard{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+
+        @include mq-below($sm){
+            flex-direction: row;
+            gap: rem(12px);
+        }
+    }
+
+    .workingProcessCardIconWrap{
+        width: rem(160px);
+        height: rem(160px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $clr-white;
+        border-radius: 100%;
+        box-shadow: 0px 4px 41.5px rgba(202, 238, 255, 0.53);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            width: rem(100px);
+            height: rem(100px);
+            margin-block-end: 0;
+        }
+
+        img{
+            width: rem(108px);
+            height: rem(108px);
+            object-fit: contain;
+
+            @include mq-below($sm){
+                width: rem(70px);
+                height: rem(70px);
+            }
+        }
+    }
+
+    .workingProcessCardContentWrap{
+        @include mq-below($sm){
+            flex-grow: 1;
+            width: calc(100% - rem(112px));
+            text-align: left;
+        }
+    }
+
+    .workingProcessCardContentCount{
+        @include font-style($fs-60, $font-semi-bold, $clr-primary, initial, var(--font-montserrat), $lh-60);     
+        @include mq-below($sm){
+            font-size: $fs-32;
+            line-height: $lh-40;
+        }
+    }
+
+    .workingProcessCardContentTitle{
+        @include font-style($fs-20, $font-bold, $clr-heading-text-1, capitalize, var(--font-montserrat), $lh-30);     
+        margin-block-end: rem(12px);
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-22;
+            margin-block-end: rem(4px);
+        }
+    }
+
+    .workingProcessCardContentDesc{
+        @include font-style($fs-16, $font-normal, $clr-body-text-2, initial, var(--font-montserrat), $lh-24);  
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-22;
+        }
+    }
+
+}

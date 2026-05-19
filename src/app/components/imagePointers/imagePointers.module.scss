@@ -1,0 +1,140 @@
+ 
+
+.whyTeamListingWrap{
+    display: flex;
+    gap: rem(52px);
+
+    @include mq-below($sm){
+        flex-direction: column-reverse;
+    }
+
+    .whyTeamImageWrap{
+        width: rem(505px);
+        border-top-right-radius: rem(92px);
+        overflow: hidden;
+        @include mq-below($sm){
+            width: 100%;
+        }
+    }
+
+
+    .whyTeamContentWrap{
+        max-width: rem(727px);
+        margin-top: rem(50px);
+    }
+
+    .whyTeamContentWrapTitle{
+        @include font-style($fs-40, $font-normal, $clr-text-quad, capitalize, var(--font-montserrat), rem(40px));
+        margin-bottom: rem(40px);
+        @include mq-below($sm){
+            font-size: $fs-30;
+            // margin-block-end: rem(24px);
+        }
+    }
+
+    .whyTeamContentWrapDesc{
+        @include font-style($fs-20, $font-normal, $clr-body-text-1, initial, var(--font-montserrat), rem(32px));
+        margin-block-end: rem(16px);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .whyTeamContentWrapQuote{
+        border-radius: rem(12px);
+        padding: rem(12px) rem(16px);
+        @include font-style($fs-18, $font-semi-bold, $clr-text-quad, initial, var(--font-montserrat), rem(28px));
+        background-color: #E1F6FF;
+        margin-block-end: rem(32px);
+    }
+
+    .whyTeamContentWrapMetaInfo{
+        @include font-style($fs-24, $font-bold, $clr-text-quad, initial);
+    }
+
+    .whyTeamContentWrapMoreInfoValuesListItemValue{
+        @include font-style($fs-20, $font-bold, $clr-text-quad, uppercase, var(--font-montserrat), rem(24px));
+        margin-bottom: rem(6px);
+        position: relative;
+        &::before{
+            content: "";
+            position: absolute;
+            mask-image: url("/icons/astrik.svg");
+            mask-size: cover;
+            background-size: cover;
+            height: rem(17px);
+            width: rem(17px);
+            top: 0;
+            left: rem(-34px);
+            @include background-opacity(#1262D9, 1);
+        }
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-20;
+        }
+    }
+
+    .whyTeamContentWrapMoreInfoValuesListItemValueLabel{
+        @include font-style($fs-16, $font-medium, $clr-text-active, initial, var(--font-montserrat), $lh-24);
+
+        @include mq-below($sm){
+            font-size: $fs-12;
+            line-height: $lh-14;
+            padding: 0 rem(8px);
+        }
+    }
+
+    .whyTeamContentWrapMoreInfoValuesListItem{
+        text-align: left;
+        position: relative;
+        padding: rem(24px) rem(20px) rem(24px) rem(53.96px);
+        background: #E1F6FF;
+        border-radius: rem(12px);
+        margin-bottom: rem(8px);
+        @include mq-below($sm){
+        }
+
+
+        &:last-child{
+            margin-bottom: 0;
+        }
+    }
+
+    .whyTeamContentWrapMoreInfoValuesList{
+        max-width: rem(648px);
+        display: flex;
+        flex-direction: column;
+        gap: rem(8px);
+    }
+
+    .whyTeamCardSwiper{
+        margin: 0 rem(-20px);
+        padding: 0 rem(20px) rem(30px) rem(20px);
+
+        :global(.swiper-pagination){
+            :global(.swiper-pagination-bullet){
+                width: rem(6px);
+                height: rem(6px);
+                background-color: $clr-bg-light-7;
+                opacity: 0.5;
+                transition: all 0.3s ease;
+                border-radius: rem(6px);
+            }
+
+            :global(.swiper-pagination-bullet.swiper-pagination-bullet-active){
+                width: rem(23px);
+                opacity: 1;
+            }
+        }
+    }
+
+    .whyTeamCardSwiperSlide{
+        max-width: rem(320px);
+        border-radius: rem(12px);
+        background-color: $clr-bg-light-8;
+        height: rem(220px) !important;
+    }
+    
+}

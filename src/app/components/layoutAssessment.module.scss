@@ -1,0 +1,21 @@
+ 
+
+.lytAssessment{
+    position: relative;
+
+    .tabNav{
+        position: absolute;
+        top: rem(54px);
+        right: rem(54px);
+        padding: 0;
+
+        @include mq-below($sm){
+            position: relative;
+            top: auto;
+            right: auto;
+            padding-inline-end: 0;
+        }
+
+    }
+    
+}

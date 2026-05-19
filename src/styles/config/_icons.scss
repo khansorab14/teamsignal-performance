@@ -1,0 +1,163 @@
+
+
+.icon {
+    display: inline-block;
+
+    &.icon-arrow-right {
+        @include svg-icon("/icons/arrow-right.svg", rem(20px), rem(20px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-close {
+        @include svg-icon("/icons/close.svg", rem(36px), rem(36px));
+        @include background-opacity($clr-white, 1);
+    }
+    &.icon-close-filled {
+        @include svg-icon("/icons/close-filled.svg", rem(20px), rem(20px));
+        @include background-opacity(#EF4444, 1);
+    }
+    &.icon-close-black {
+        @include svg-icon("/icons/close.svg", rem(26px), rem(26px));
+        @include background-opacity(#5F5F5F, 1);
+    }
+    &.icon-calendar {
+        @include svg-icon("/icons/calendar.svg", rem(26px), rem(26px));
+        @include background-opacity($clr-black, 1);
+    }
+
+    &.icon-arrow-down{
+        @include svg-icon("/icons/arrow-down.svg", rem(20px), rem(20px));
+        @include background-opacity($clr-black, 1);
+        &.active-arrow{
+            transform: rotate(180deg);
+        }
+    }
+    &.icon-arrow-left{
+        @include svg-icon("/icons/arrow-down.svg", rem(18px), rem(18px));
+        @include background-opacity(#023B7F, 1);
+        transform: rotate(90deg);
+    }
+    &.icon-arrow-right-date{
+        @include svg-icon("/icons/arrow-down.svg", rem(18px), rem(18px));
+        @include background-opacity(#023B7F, 1);
+        transform: rotate(-90deg);
+    }
+    &.icon-arrow-right{
+        @include svg-icon("/icons/arrow-down.svg", rem(18px), rem(18px));
+        @include background-opacity($clr-white, 1);
+        transform: rotate(-90deg);
+    }
+    &.icon-arrow-back{
+        @include svg-icon("/icons/arrow-back.svg", rem(40px), rem(40px));
+        @include background-opacity($clr-white, 1);
+        // transform: rotate(-90deg);
+    }
+    &.icon-arrow-right-circle{
+        @include svg-icon("/icons/arrow-right-circle.svg", rem(32px), rem(32px));
+        @include background-opacity(#003B7F, 1);
+        @include mq-below($sm){
+            transform: rotate(90deg);
+        }
+    }
+
+    &.icon-warning{
+        @include svg-icon("/icons/warning.svg", rem(20px), rem(20px));
+        @include background-opacity(#F59E0B, 1);
+    }
+
+    &.icon-warning-filled{
+        @include svg-icon("/icons/warning-filled.svg", rem(20px), rem(20px));
+        @include background-opacity(#07CC00, 1);
+    }
+
+    &.icon-danger{
+        @include svg-icon("/icons/wrong.svg", rem(20px), rem(20px));
+        @include background-opacity(#EF4444, 1);
+    }
+
+    &.icon-astrik{
+        @include svg-icon("/icons/astrik.svg", rem(25px), rem(25px));
+        @include background-opacity($clr-black, 1);
+    }
+    &.icon-astrik-filled{
+        @include svg-icon("/icons/astrik.svg", rem(25px), rem(24px));
+        @include background-opacity(#FFD167, 1);
+    }
+    &.icon-timer{
+        @include svg-icon("/icons/timer.svg", rem(18px), rem(18px));
+        @include background-opacity($clr-white, 1);
+    }
+    &.icon-timer-coloured{
+        @include svg-icon("/icons/timer.svg", rem(18px), rem(18px));
+        @include background-opacity(#505050, 1);
+    }
+    &.icon-download{
+        @include svg-icon("/icons/download.svg", rem(24px), rem(24px));
+        @include background-opacity($clr-white, 1);
+    }
+    &.icon-logout{
+        @include svg-icon("/icons/logout.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-eye-on{
+        @include svg-icon("/icons/eye-on.svg", rem(24px), rem(24px));
+        @include background-opacity($clr-text-quad, 1);
+    }
+    &.icon-eye-off{
+        @include svg-icon("/icons/eye-off.svg", rem(24px), rem(24px));
+        @include background-opacity($clr-text-quad, 1);
+    }
+    &.icon-anonymous{
+        @include svg-icon("/icons/anonymous.svg", rem(101px), rem(90px));
+        @include background-opacity(grey, 1);
+        border: 1px solid grey
+    }
+    &.icon-encrypted{
+        @include svg-icon("/icons/encrypted.svg", rem(117px), rem(90px));
+        @include background-opacity(grey, 1);
+    }
+    &.icon-responsible{
+        @include svg-icon("/icons/responsible.svg", rem(90px), rem(90px));
+        @include background-opacity(grey, 1);
+    }
+    &.icon-pricingList{
+        @include svg-icon("/icons/pricingList.svg", rem(20px), rem(20px));
+        @include background-opacity(#009FDF, 1);
+    }
+
+    &.icon-edit{
+        @include svg-icon("/icons/edit.svg", rem(24px), rem(24px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-home{
+        @include svg-icon("/icons/home.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-check-circle{
+        @include svg-icon("/icons/check-circle.svg", rem(32px), rem(32px));
+        @include background-opacity(#00ff00, 1);
+    }
+
+    &.icon-expand-more{
+        @include svg-icon("/icons/expand-more.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-user{
+        @include svg-icon("/icons/user.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-assessments{
+        @include svg-icon("/icons/assessments.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+
+    &.icon-logout-2{
+        @include svg-icon("/icons/logout-2.svg", rem(32px), rem(32px));
+        @include background-opacity($clr-white, 1);
+    }
+}

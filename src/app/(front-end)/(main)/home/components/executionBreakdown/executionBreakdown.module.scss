@@ -1,0 +1,12 @@
+ 
+
+.leaderShowsItemGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rem(20px);
+
+  @include mq-below($sm) {
+    grid-template-columns: 1fr;
+    gap: rem(8px);
+  }
+}

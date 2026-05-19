@@ -1,0 +1,34 @@
+ 
+
+.bsSignalMeasures {
+  .measuresList {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(12px);
+
+    @include mq-below($sm) {
+      grid-template-columns: repeat(1, 1fr);
+      gap: rem(16px);
+    }
+  }
+  .bottomDesc {
+    @include font-style(
+      $fs-20,
+      $font-bold,
+      $clr-text-white,
+      initial,
+      var(--font-montserrat),
+      $lh-36
+    );
+    margin-top: rem(32px);
+  }
+  .habitCardFooterWrap {
+    display: flex;
+    gap: rem(8px);
+  }
+  .secSubTitle {
+    color: $clr-body-text-8;
+  }
+}

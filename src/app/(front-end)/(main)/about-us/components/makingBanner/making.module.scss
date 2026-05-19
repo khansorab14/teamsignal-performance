@@ -1,0 +1,37 @@
+ 
+
+.bsMaking{
+    display: grid;
+    grid-template-columns: 1.2fr 2.8fr;
+    gap: rem(32px);
+    align-items: center;
+
+    @include mq-below($sm){
+        grid-template-columns: 1fr;
+    }
+
+    .makingTitle{
+        text-align: left;
+
+        @include mq-below($sm){
+            text-align: center
+        }
+
+    }
+
+    .makingInfo{
+        @include font-style($fs-24, $font-normal, $clr-text-white, initial, var(--font-montserrat), $lh-45);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+    }
+
+    .makingContWrap{
+        @include mq-below($sm){
+            text-align: center
+        }
+    }
+
+}

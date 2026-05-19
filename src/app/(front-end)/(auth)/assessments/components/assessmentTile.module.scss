@@ -1,0 +1,171 @@
+ 
+
+.bsAssessmentTileWrap{
+    .assessmentLabel{
+        margin-block-end:0;
+
+        @include mq-below($sm){
+            margin-block-end: rem(10px);
+        }
+    }
+
+    .assessmentTileListWrap{
+        min-width: rem(1000px);
+
+        @include mq-below($sm){
+            min-width: initial;
+        }
+    }
+
+    .assessmentTileList{
+        display: flex;
+        flex-direction: column;
+        gap: rem(12px);
+    }
+
+    .assessmentSectionHeading{
+        @include font-style($fs-22, $font-bold, #0F172B, capitalize, var(--font-montserrat), $lh-28);
+        margin-block-end: rem(20px);
+        @include mq-below($sm){
+            @include font-style($fs-18, $font-bold, #0F172B, capitalize, var(--font-montserrat), $lh-24);
+            margin-block-end: rem(15px);
+        }
+    }
+    
+    .assessmentTile{
+        border: 1px solid $clr-border;
+        border-radius: rem(12px);
+        padding: rem(20px) rem(24px);
+        position: relative;
+        @include mq-below($sm){
+            border-radius: rem(10px);
+            padding: rem(14px) rem(18px);
+        }
+
+        &.assessmentTileDisabled{
+            background-color: $clr-bg-light-2;
+            border-color: $clr-bg-light-3;
+
+            .assessmentTileTitle, .assessmentTileDateDescription{
+                color: $clr-body-text-2;
+            }
+        }
+    }
+
+    .assessmentDataWarp{
+        display: grid;
+        grid-template-columns: 2.5fr 1.5fr;
+        align-items: center;
+        gap: rem(16px);
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+        }
+    }
+
+    
+    
+    .assessmentTileTitle{
+        @include font-style($fs-18, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-24);
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-bold, #314158, capitalize, var(--font-montserrat), $lh-40);
+        }
+    }
+    
+    
+    .assessmentTileDescription{
+        @include font-style($fs-14, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-20);
+        @include mq-below($sm){
+            @include font-style($fs-12, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-18);
+        }
+    }
+
+    .assessmentTileDateDescription {
+        @include font-style($fs-16, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-20);
+
+        @include mq-below($sm) {
+            @include font-style($fs-12, $font-normal, #314158, capitalize, var(--font-montserrat), $lh-20);
+        }
+    }
+
+
+    .assessmentTileDateItem {
+        @include mq-below($sm) {
+            &:first-child {
+                padding-right: rem(40px);
+            }
+        }
+    }
+
+    .assessmentTileActionWrap{
+        margin-left: auto;
+        display: flex;
+        // align-items: flex-start;
+        align-items: center;
+        gap: rem(40px);
+        @include mq-below($sm){
+            margin-left: 0;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .assessmentTileDateWrap{
+        display: grid;
+        grid-template-columns: 1fr 0.8fr 0.8fr;
+        align-items: center;
+        gap: rem(16px);
+        @include mq-below($sm){
+            grid-template-columns:  1fr 1fr;
+            max-width: initial;
+            > *:nth-child(1) {
+                grid-column: span 2;
+                // margin-block-end: rem(20px);
+            }
+        }
+    }
+
+    .assessmentTileActionBtn{
+        @include font-style($fs-18, $font-semi-bold, $clr-white, capitalize, var(--font-montserrat), $lh-30);
+        width: rem(160px);
+        padding-inline: rem(12px);
+
+        @include mq-below($sm){
+            @include font-style($fs-14, $font-semi-bold, $clr-white, capitalize, var(--font-montserrat), $lh-22);
+            width: 100%;
+        }
+    }
+
+    .assessmentLeaderSubmiddionStatus{
+        display: flex;
+        gap: rem(20px);
+        align-items: center;
+    }
+
+    .assessmentTilePercentCircularProgress{
+        transform-origin: center;
+        transform: scale(1.25);
+
+        @include mq-below($sm){
+            transform: scale(1);
+        }
+    }
+
+    :global(.css-rmz4vk){
+        @include mq-below($sm){
+            position: absolute;
+            top: rem(14px);
+            right: rem(18px);
+        }
+    }
+
+
+
+    :global(.MuiCircularProgress-root){
+        width: rem(40px) !important;
+        height: rem(40px) !important;
+    }
+
+    :global(.MuiTypography-root){
+        @include font-style($fs-12, $font-semi-bold, $clr-black, capitalize, var(--font-montserrat), $lh-22);
+    }
+}

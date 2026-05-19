@@ -1,0 +1,174 @@
+.bsLeaderExperience {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: rem(60px);
+
+  @include mq-below($sm) {
+    grid-template-columns: 1fr;
+    gap: rem(40px);
+  }
+
+  .leaderExperienceTitle {
+    @include font-style(
+      $fs-60,
+      $font-bold,
+      $clr-white,
+      capitalize,
+      var(--font-montserrat),
+      $lh-69
+    );
+
+    margin-block-end: rem(48px);
+    @include mq-below($sm) {
+      font-size: $fs-40;
+      line-height: $lh-48;
+      margin-block-end: rem(40px);
+    }
+    .headingLg {
+      font-size: rem(72px);
+      line-height: rem(74px);
+      text-transform: uppercase;
+
+      @include mq-below($sm) {
+        font-size: $fs-48;
+        line-height: $lh-69;
+      }
+    }
+  }
+
+  .leaderExperienceImageWrap {
+    height: rem(737px);
+    border-bottom-left-radius: rem(92px);
+    overflow: hidden;
+
+    @include mq-below($sm) {
+      height: rem(416px);
+    }
+
+    img {
+      object-fit: cover;
+
+      @include mq-below($sm) {
+        object-position: top center;
+      }
+    }
+  }
+
+  .leaderExperienceDescription {
+    @include font-style(
+      $fs-20,
+      $font-normal,
+      $clr-white,
+      initial,
+      var(--font-montserrat),
+      $lh-36
+    );
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-24;
+    }
+  }
+
+  .leaderExperienceDescriptionWrap {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24px);
+    margin-block-end: rem(32px);
+
+    @include mq-below($sm) {
+      gap: rem(16px);
+      margin-block-end: rem(24px);
+    }
+  }
+
+  .leaderExperienceHighlightsCard {
+    background-color: $clr-bg-light;
+    border-radius: rem(18px);
+
+    padding: rem(4px) 0;
+
+    @include mq-below($sm) {
+      padding: rem(12px) 0;
+    }
+  }
+
+  .leaderExperienceContWrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .leaderExperienceHighlightsCardTitle {
+    @include font-style(
+      $fs-24,
+      $font-bold,
+      $clr-primary,
+      capitalize,
+      var(--font-montserrat),
+      $lh-36
+    );
+
+    padding: rem(20px) rem(32px);
+    position: relative;
+
+    @include mq-below($sm) {
+      font-size: $fs-16;
+      line-height: $lh-24;
+      padding: rem(12px) rem(20px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: rem(32px);
+      right: rem(32px);
+      bottom: 0;
+      height: 1px;
+      background: $clr-text-quad;
+      background: linear-gradient(
+        90deg,
+        rgba(16, 65, 137, 0.1) 0%,
+        rgba(16, 65, 137, 1) 53%,
+        rgba(16, 65, 137, 0.1) 100%
+      );
+    }
+  }
+
+  .leaderExperienceHighlightsCardPointerList {
+    padding: rem(20px) rem(32px) rem(20px) rem(64px);
+    display: flex;
+    flex-direction: column;
+    gap: rem(16px);
+
+    @include mq-below($sm) {
+      padding: rem(12px) rem(20px) rem(12px) rem(50px);
+    }
+  }
+
+  .leaderExperienceHighlightsCardPointerListItem {
+    position: relative;
+  }
+
+  .leaderExperienceHighlightsCardPointerListItemIcon {
+    position: absolute;
+    top: rem(3px);
+    left: rem(-30px);
+  }
+
+  .leaderExperienceHighlightsCardPointerListText {
+    @include font-style(
+      $fs-16,
+      $font-normal,
+      $clr-text-dark,
+      initial,
+      var(--font-montserrat),
+      $lh-26
+    );
+
+    @include mq-below($sm) {
+      font-size: $fs-14;
+      line-height: $lh-22;
+    }
+  }
+}

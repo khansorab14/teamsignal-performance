@@ -1,0 +1,146 @@
+ 
+
+.bsResultHeatmap{
+  padding: rem(100px) 0;
+  @include mq-below($sm){
+    padding: rem(70px) 0;
+  }
+  .heatmapHead{
+    text-align: center;
+    margin-bottom: rem(40px);
+    @include mq-below($sm){
+      margin-bottom: rem(20px);
+    }
+  }
+  .headmapTitle{
+    @include font-style($fs-48, $font-normal, #18181B, capitalize, var(--font-montserrat), $lh-60);
+    margin-bottom: rem(16px);
+    @include mq-below($sm){
+      @include font-style($fs-30, $font-normal, #18181B, capitalize, var(--font-montserrat), $lh-41);
+      margin-bottom: rem(8px);
+    }
+  }
+  .heatmapDesc{
+    @include font-style($fs-18, $font-normal, $clr-text-banner, capitalize, var(--font-montserrat), $lh-24);
+    @include mq-below($sm){
+      @include font-style($fs-16, $font-normal, $clr-text-banner, capitalize, var(--font-montserrat), $lh-22);
+    }
+  }
+  
+  .imageWrap{
+    width: rem(494px);
+    height: 100%;
+    @include mq-below($sm){
+      width: 100%;
+    }
+  }
+  .heatmapList{
+    max-width: rem(476px);
+    width: 100%;
+    @include mq-below($sm){
+      max-width: initial;
+    }
+  }
+  .heatmapItems{  
+    position: relative;
+    margin-bottom: rem(40px);
+    text-align: left;
+    position: relative;
+    &::before{
+      content: '';
+      width: rem(8px);
+      height: rem(8px);
+      display: block;
+      position: absolute;
+      top: rem(8px);
+      left: 0;
+      border-radius: 50%;
+    }
+    @include mq-below($sm){
+      margin-bottom: rem(30px);
+    }
+    &:last-child{
+      margin-bottom: 0;
+    }
+    &.red{
+      &::before{
+        background: #EF4444;
+      }
+      color: #EF4444;
+      .progressIndicator{
+        background: #EF4444; 
+      }
+    }
+    &.green{
+      &::before{
+        background: #17B981;
+      }
+      color: #17B981;
+      .progressIndicator{
+        background: #17B981; 
+      }
+    }
+    &.orange{
+      &::before{
+        background: #F79D11;
+      }
+      color: #F79D11;
+      .progressIndicator{
+        background: #F79D11; 
+      }
+    }
+    &.violet{
+      &::before{
+        background: #606BF1;
+      }
+      color: #606BF1;
+      .progressIndicator{
+        background: #606BF1; 
+      }
+    }
+  }
+  .scoreTitle{
+    @include font-style($fs-18, $font-bold, $clr-text-dark, initial, var(--font-montserrat), $lh-24);
+    margin-left: rem(14px);
+    @include mq-below($sm){
+      @include font-style($fs-14, $font-bold, $clr-text-dark, initial, var(--font-montserrat), $lh-22);
+    }
+  }
+  .scoreDesc{
+    @include font-style($fs-14, $font-medium, #314158, initial, var(--font-montserrat), $lh-20);
+    @include mq-below($sm){
+      @include font-style($fs-12, $font-medium, #314158, initial, var(--font-montserrat), $lh-20);
+    }
+  }
+  .progressWrap{
+    padding: rem(8px) 0;
+    @include mq-below($sm){
+      padding: rem(6px) 0;
+    }
+  }
+  .score{
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .progressBar {
+    width: 100%;
+    height: rem(6px);
+    background-color: #F8FAFC;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+
+    .progressIndicator {
+        display: block;
+        height: 100%;
+        // background: linear-gradient(270deg, rgba(230, 128, 0, 0.8) -19.41%, rgba(0, 159, 223, 0.8) 24.21%, rgba(0, 59, 127, 0.8) 74.12%);
+        transition: width 0.4s ease-in-out; 
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+      }
+  }
+}

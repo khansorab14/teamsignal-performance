@@ -1,0 +1,184 @@
+ 
+
+.bsFooter{
+    // background: url('/images/bg/footer-bg.png') no-repeat 0 0 transparent;
+    // background-size: cover;
+    position: relative;
+    overflow: hidden;
+    padding-block-start: rem(100px);
+    padding-block-end: rem(60px);
+    background: #003A7E;
+    // background: linear-gradient(124deg,rgba(0, 58, 126, 1) 0%, rgba(0, 140, 204, 1) 75%, rgba(106, 145, 120, 1) 100%);
+    background: linear-gradient(110deg,rgba(1, 59, 127, 1) 40%, rgba(1, 100, 168, 1) 70%, rgba(2, 146, 212, 1) 85%, rgba(114, 144, 113, 1) 100%);
+
+    // @include mq-below($sm){
+    //     background: linear-gradient(128deg,rgba(1, 59, 127, 1) 0%, rgba(2, 146, 212, 1) 77%, rgba(114, 144, 113, 1) 100%);
+    // }
+
+    @include mq-below($sm){
+        padding-block-start: rem(60px);
+    }
+
+    
+
+    &:before{
+        content: '';
+        width: rem(244px);
+        height: rem(250px);
+        position: absolute;
+        top: rem(-50px);
+        left: rem(443px);
+        background: url('/footer-design-element.png') no-repeat 0 0 transparent;
+        background-size: contain;
+    }
+
+    .footerTopWrap{
+        display: flex;
+        gap: rem(90px);
+        position: relative;
+        z-index: 1;
+        margin-block-end: rem(60px);
+
+        @include mq-below($sm){
+            flex-direction: column;
+            gap: rem(30px);
+        }
+    }
+
+    .footerLogoLink{
+        display: block;
+        width: rem(347px);
+        height: rem(68px);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            width: rem(244px);
+            height: auto;
+            margin-block-end: rem(8px);
+        }
+
+        img{
+            object-fit: contain;
+        }
+    }
+
+    .footerLinkWrap{
+        flex-grow: 1
+    }
+
+    .footerLogoText{
+        @include font-style($fs-18, $font-normal, $clr-body-text-8, initial, var(--font-montserrat), $lh-33);
+        
+
+        @include mq-below($sm){
+            font-size: $fs-14;
+            line-height: $lh-26;
+            padding-inline-end: rem(60px);
+        }
+    }
+
+    .footerLogoWrap{
+        max-width: rem(374px);
+    }
+
+    .footerQuickLinksWrap{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: rem(24px);
+        align-items: flex-start;
+
+        @include mq-below($sm){
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        :global(.MuiPaper-root){
+            margin-block:0;
+            background-color: transparent;
+            box-shadow: none;
+            padding-block: rem(16px);
+
+            &:after{
+                content:'';
+                height: rem(2px);
+                position: absolute;
+                background: #FFFFFF;
+                background: linear-gradient(90deg,rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+                top: 0;
+                left: 0;
+                right: 0;
+                opacity: 0.5;
+            }
+
+            &:before{
+                display: none;
+            }
+        }
+
+        :global(.MuiAccordionDetails-root), :global(.MuiAccordionSummary-root){
+            padding: 0; 
+        }
+
+        :global(.MuiAccordionSummary-content){
+            margin: 0;
+        }
+
+        :global(.MuiAccordionSummary-root.Mui-expanded), :global(.MuiAccordionSummary-root){
+            min-height: rem(48px);
+        }
+    }
+
+    .footerQuickLinksTitle{
+        @include font-style(rem(22px), $font-bold, $clr-text-white, capitalize, var(--font-montserrat), $lh-33);
+        margin-block-end: rem(20px);
+
+        @include mq-below($sm){
+            margin-block-end: 0;
+            font-size: $fs-18;
+            line-height: $lh-33;
+        }
+    }
+
+    .footerQuicklinks{
+        display: flex;
+        flex-direction: column;
+        gap: rem(10px);
+    }
+
+    .footerQuicklinksLink{
+        @include font-style($fs-18, $font-normal, $clr-text-white, capitalize, var(--font-montserrat), $lh-33);
+        @include transition(all, 0.3s, ease);
+
+        @include mq-below($sm){
+            font-size: $fs-16;
+            line-height: $lh-24;
+        }
+
+        &:hover{
+            color: $clr-text-tertiary;
+            font-weight: $font-medium;
+        }
+    }
+
+    .footerCopyrightText{
+        @include font-style($fs-16, $font-normal, $clr-text-white, initial, var(--font-montserrat), $lh-33);
+        text-align: center;
+    }
+
+    .footerCopyrightWrap{
+        padding-block-start: rem(20px);
+        position: relative;
+
+        &:before{
+            content:'';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            height: rem(2px);
+            background: linear-gradient(90deg,rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 58%, rgba(255, 255, 255, 0) 100%);
+        }
+    }
+
+}
